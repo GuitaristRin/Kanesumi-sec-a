@@ -1,6 +1,7 @@
 package io.github.takahashirinta.kanesumi.core.theme
 
 import android.content.Context
+import android.content.res.Configuration
 import android.os.Build
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.Color
@@ -60,10 +61,19 @@ data class MetroColors(
          * 返回 null 当 SDK < 31：没有权威取色来源，回落策略（用哪个预设）是宿主
          * 的产品决策，库不代答。壁纸变更不会自动触发重组，强调色在下次进入主题
          * 时刷新 —— 与 material3 动态色的行为一致。
+         *
+         * 读取 config 必须钉死极性：system_* 资源按 uiMode 配置解析（夜模式下
+         * 中性档 tone 反转），而宿主的深浅常常由设置驱动、与系统夜模式相反 ——
+         * 直接用宿主 context 读，浅色系统里读出夜色板、反之亦然，整板全错
+         * （真机实锤过）。createConfigurationContext 把 uiMode 与 [dark] 对齐。
          */
         fun system(context: Context, dark: Boolean): MetroColors? {
             if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return null
-            fun shade(id: Int): Color = Color(context.resources.getColor(id, context.theme))
+            val config = Configuration(context.resources.configuration)
+            config.uiMode = (config.uiMode and Configuration.UI_MODE_NIGHT_MASK.inv()) or
+                (if (dark) Configuration.UI_MODE_NIGHT_YES else Configuration.UI_MODE_NIGHT_NO)
+            val themed = context.createConfigurationContext(config)
+            fun shade(id: Int): Color = Color(themed.resources.getColor(id, themed.theme))
             return if (dark) MetroColors(
                 background = shade(android.R.color.system_neutral1_10),
                 surface = shade(android.R.color.system_neutral2_10),
