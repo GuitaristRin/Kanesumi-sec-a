@@ -47,7 +47,13 @@
     <string name="section_details">内容与详情</string>
     <string name="open_lyrics">歌词面板</string>
     <string name="lyrics_note">逐行定位 · 双语 · 点按跳转</string>
-    <string name="tools_intro">安全区、叠层和键盘焦点的验证入口。</string>
+    <string name="tools_intro">安全区、叠层、键盘焦点、线性进度与动态色的验证入口。</string>
+    <string name="section_progress">线性进度</string>
+    <string name="progress_start">模拟下载</string>
+    <string name="section_dyncolor">动态色（试验）</string>
+    <string name="dyncolor_factory">工厂默认板</string>
+    <string name="dyncolor_system">跟随系统（Material You）</string>
+    <string name="dyncolor_unavailable">跟随系统需要 Android 12+（API 31）。</string>
     <string name="focus_demo">焦点 / 小屏</string>
     <string name="show_mini">显示迷你播放条</string>
     <string name="hide_mini">隐藏迷你播放条</string>

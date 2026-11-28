@@ -8,6 +8,7 @@ import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.style.TextOverflow
@@ -15,6 +16,7 @@ import androidx.compose.ui.unit.dp
 import io.github.takahashirinta.kanesumi.controls.*
 import io.github.takahashirinta.kanesumi.core.insets.bottomOverlayPadding
 import io.github.takahashirinta.kanesumi.core.theme.*
+import kotlinx.coroutines.delay
 
 @Composable
 internal fun GalleryOverview(header: @Composable () -> Unit, onDetail: (Int) -> Unit) {
@@ -178,5 +180,92 @@ internal fun GalleryTools(header: @Composable () -> Unit, miniVisible: Boolean,
         item { MetroButton(stringResource(if (miniVisible) R.string.hide_mini else R.string.show_mini),
             onToggleMini, Modifier.padding(horizontal = 16.dp)) }
         item { diagnostics() }
+        item { GallerySection(R.string.section_progress) }
+        item { LinearProgressDemo() }
+        item { GallerySection(R.string.section_dyncolor) }
+        item { DynamicColorDemo() }
+        item { Spacer(Modifier.height(16.dp)) }
+    }
+}
+
+@Composable
+private fun LinearProgressDemo() {
+    var steps by remember { mutableIntStateOf(0) }
+    var running by remember { mutableStateOf(false) }
+    LaunchedEffect(running) {
+        if (running) {
+            steps = 0
+            while (steps < 10) {
+                delay(300)
+                steps++
+            }
+            running = false
+        }
+    }
+    Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        MetroLinearProgress(progress = steps / 10f)
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+            MetroButton(stringResource(R.string.progress_start), { running = true }, enabled = !running)
+            MetroButton(stringResource(R.string.action_restart), { steps = 0 }, kind = MetroButtonKind.Text)
+            MetroLinearProgressIndeterminate(modifier = Modifier.weight(1f))
+            MetroProgressIndicator(modifier = Modifier.size(24.dp))
+        }
+    }
+}
+
+@Composable
+private fun DynamicColorDemo() {
+    val context = LocalContext.current
+    val dark = !LocalMetroColors.current.isLight
+    val systemColors = remember(context, dark) { MetroColors.system(context, dark) }
+    Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        if (systemColors == null) {
+            MetroText(
+                stringResource(R.string.dyncolor_unavailable),
+                color = LocalMetroColors.current.onSurfaceVariant,
+            )
+        } else {
+            // 两块并排会各自窄到组件放不下,叠成两整宽的面板,上下对照即可。
+            PalettePreview(stringResource(R.string.dyncolor_factory)) {
+                MetroTheme(colors = if (dark) MetroColors.dark() else MetroColors.light()) { PalettePanel() }
+            }
+            PalettePreview(stringResource(R.string.dyncolor_system)) {
+                MetroTheme(colors = systemColors) { PalettePanel() }
+            }
+        }
+    }
+}
+
+@Composable
+private fun PalettePreview(label: String, content: @Composable () -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        MetroText(
+            label,
+            style = LocalMetroTypography.current.caption,
+            color = LocalMetroColors.current.onSurfaceVariant,
+        )
+        content()
+    }
+}
+
+@Composable
+private fun PalettePanel() {
+    val colors = LocalMetroColors.current
+    MetroSurface(color = colors.surface) {
+        Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            MetroText(stringResource(R.string.art_quiet), style = LocalMetroTypography.current.title)
+            MetroText(
+                stringResource(R.string.art_caption),
+                color = colors.onSurfaceVariant,
+                style = LocalMetroTypography.current.caption,
+            )
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                MetroButton(stringResource(R.string.action_apply), {})
+                MetroButton(stringResource(R.string.action_play), {}, kind = MetroButtonKind.Accent)
+                MetroSwitch(checked = true, onCheckedChange = {}, modifier = Modifier.clearAndSetSemantics { })
+            }
+            MetroLinearProgress(progress = 0.62f)
+            MetroLinearProgressIndeterminate()
+        }
     }
 }
