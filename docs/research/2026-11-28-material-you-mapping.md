@@ -40,9 +40,26 @@ neutral2_800=#312F38——阶梯 tone 模型逐档吻合。
 未消费槽位：accent2/accent3（M3 secondary/tertiary，MetroColors 无对应角色）、
 error、surfaceContainer 系列（Kanesumi 无 tonal elevation 概念）。
 
+## 负责人反馈（2026-11-28 深夜，整改未开始）
+
+真机验收结论：机制已对（34+ 成对资源、深浅正确），但**映射思路没抓住核心**——
+逐槽照搬 m3 的结果「基本就是把 M3 改成直角」。Metro 强在可读性：正文近黑近白、
+层级分明、强调克制；m3 的中间调（onSurfaceVariant tone 30/80、壁纸原色的
+primary tone 40）对比度低于 Kanesumi 手调板，观感发闷发灰。
+
+整改方向（次日与负责人定稿，未动手）：
+
+- 映射不是搬运 m3 槽位，而是**把系统色板按 Kanesumi 对比度纪律改造**：
+  正文与次级文字的 tone 阈值重审（大概率压向两端）、surface 层级差找回、
+  controlFill 干净化（surfaceContainer 系替代半透明黑叠加）。
+- 强调色克制使用按 Ncrust 审计的量化流程过一遍（像素占比、对比度实测）。
+- PezMax 侧另有**字号过小**问题（负责人：「有些字小的可怜」），与
+  MetroTypography 尺度轴一起盘点，记在 PezMax-One `android/AGENTS.md` 已知缺口 10。
+- Kanesumi HEAD `204baa7` 未升 PezMax pin（观感定稿后一次性升级 + Ncrust 回归）。
+
 ## 已知未决
 
-1. 映射观感待真机验收（浅色层级、divider 可见性、极端壁纸下的 onPrimary）。
+1. 映射观感负责人已判不合格（见上节），整改方案待定稿。
 2. 31-33 路径的补档数学未经真机验证（当前只有 API 36 设备）。
 3. `accent2/3` 是否升为正式角色，等有真实用例再议。
 
