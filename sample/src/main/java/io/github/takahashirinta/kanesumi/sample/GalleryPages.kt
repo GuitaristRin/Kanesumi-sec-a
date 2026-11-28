@@ -6,6 +6,9 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.runtime.*
+import android.content.Context
+import android.content.res.Configuration
+import android.util.Log
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -218,6 +221,11 @@ private fun DynamicColorDemo() {
     val context = LocalContext.current
     val dark = !LocalMetroColors.current.isLight
     val systemColors = remember(context, dark) { MetroColors.system(context, dark) }
+    LaunchedEffect(context) {
+        // 试验期诊断：把两个极性的档位实值打进 logcat（tag MetroDynamic），
+        // 供 docs/research/2026-11-28-material-you-mapping.md 的 tone 模型核对。
+        Log.d("MetroDynamic", dynamicShadeDump(context))
+    }
     Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         if (systemColors == null) {
             MetroText(
@@ -238,8 +246,7 @@ private fun DynamicColorDemo() {
 
 @Composable
 private fun PalettePreview(label: String, content: @Composable () -> Unit) {
-    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        MetroText(
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {        MetroText(
             label,
             style = LocalMetroTypography.current.caption,
             color = LocalMetroColors.current.onSurfaceVariant,
@@ -268,4 +275,29 @@ private fun PalettePanel() {
             MetroLinearProgressIndeterminate()
         }
     }
+}
+
+/** 诊断用：system_* 档位在两个极性 config 下的实值排一行（logcat tag MetroDynamic）。 */
+private fun dynamicShadeDump(context: Context): String {
+    fun shadeHex(dark: Boolean, id: Int): String {
+        val config = Configuration(context.resources.configuration)
+        config.uiMode = (config.uiMode and Configuration.UI_MODE_NIGHT_MASK.inv()) or
+            (if (dark) Configuration.UI_MODE_NIGHT_YES else Configuration.UI_MODE_NIGHT_NO)
+        val themed = context.createConfigurationContext(config)
+        return String.format("#%06X", 0xFFFFFF and themed.resources.getColor(id, themed.theme))
+    }
+    val ids = listOf(
+        "accent1_600" to android.R.color.system_accent1_600,
+        "accent1_200" to android.R.color.system_accent1_200,
+        "neutral1_10" to android.R.color.system_neutral1_10,
+        "neutral1_50" to android.R.color.system_neutral1_50,
+        "neutral1_900" to android.R.color.system_neutral1_900,
+        "neutral2_100" to android.R.color.system_neutral2_100,
+        "neutral2_300" to android.R.color.system_neutral2_300,
+        "neutral2_700" to android.R.color.system_neutral2_700,
+        "neutral2_800" to android.R.color.system_neutral2_800,
+    )
+    return (listOf("light:") + ids.map { "${it.first}=${shadeHex(false, it.second)}" } +
+        listOf("dark:") + ids.map { "${it.first}=${shadeHex(true, it.second)}" })
+        .joinToString(" ")
 }
