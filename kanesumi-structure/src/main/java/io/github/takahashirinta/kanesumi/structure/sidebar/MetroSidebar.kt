@@ -31,6 +31,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import io.github.takahashirinta.kanesumi.anim.sokuou.MetroCubic
 import io.github.takahashirinta.kanesumi.core.theme.LocalMetroColors
+import io.github.takahashirinta.kanesumi.core.theme.LocalMetroDimens
 import io.github.takahashirinta.kanesumi.core.theme.LocalMetroTypography
 import io.github.takahashirinta.kanesumi.core.theme.MetroIcon
 import io.github.takahashirinta.kanesumi.core.theme.MetroText
@@ -67,7 +68,7 @@ fun MetroSidebar(
     activeColor: Color = LocalMetroColors.current.onSurface,
     inactiveColor: Color = LocalMetroColors.current.onSurfaceVariant,
     indicatorColor: Color = LocalMetroColors.current.primary,
-    rowHeight: Dp = 48.dp,
+    rowHeight: Dp = LocalMetroDimens.current.controlHeight,
     header: (@Composable ColumnScope.() -> Unit)? = null,
     footer: (@Composable ColumnScope.() -> Unit)? = null,
 ) {
@@ -140,6 +141,7 @@ private fun MetroSidebarRow(
     onClick: () -> Unit,
 ) {
     val labelStyle = LocalMetroTypography.current.body
+    val iconSize = LocalMetroDimens.current.iconSizeSmall
 
     Row(
         modifier = Modifier
@@ -147,7 +149,7 @@ private fun MetroSidebarRow(
             .height(height)
             .clickable(onClick = onClick)  // uses LocalIndication → MetroIndication
             .semantics { contentDescription = item.label }
-            .padding(start = 18.dp, end = 12.dp),
+            .padding(start = 18.dp, end = LocalMetroDimens.current.spaceMedium),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(contentAlignment = Alignment.Center) {
@@ -155,13 +157,13 @@ private fun MetroSidebarRow(
                 imageVector = item.icon,
                 contentDescription = null,
                 tint = inactiveColor,
-                sizeDp = 22.dp,
+                sizeDp = iconSize,
             )
             MetroIcon(
                 imageVector = item.icon,
                 contentDescription = null,
                 tint = activeColor,
-                sizeDp = 22.dp,
+                sizeDp = iconSize,
                 modifier = Modifier.graphicsLayer { alpha = activeAlpha() },
             )
         }

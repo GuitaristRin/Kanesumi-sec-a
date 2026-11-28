@@ -28,6 +28,7 @@ import io.github.takahashirinta.kanesumi.anim.sokuou.rememberMetroFlingBehavior
 import io.github.takahashirinta.kanesumi.controls.MetroButton
 import io.github.takahashirinta.kanesumi.core.insets.bottomOverlayPadding
 import io.github.takahashirinta.kanesumi.core.theme.LocalMetroColors
+import io.github.takahashirinta.kanesumi.core.theme.LocalMetroDimens
 import io.github.takahashirinta.kanesumi.core.theme.LocalMetroTypography
 import io.github.takahashirinta.kanesumi.core.theme.MetroText
 
@@ -109,10 +110,11 @@ private fun LoadingSlot() {
 
 @Composable
 private fun ErrorSlot(error: String, onRetry: (() -> Unit)?, retryLabel: String) {
+    val dimens = LocalMetroDimens.current
     Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
-            modifier = Modifier.padding(24.dp),
+            modifier = Modifier.padding(dimens.spaceXLarge),
         ) {
             MetroText(
                 text = error,
@@ -120,7 +122,7 @@ private fun ErrorSlot(error: String, onRetry: (() -> Unit)?, retryLabel: String)
                 style = LocalMetroTypography.current.body,
             )
             if (onRetry != null) {
-                Spacer(Modifier.height(16.dp))
+                Spacer(Modifier.height(dimens.spaceLarge))
                 MetroButton(text = retryLabel, onClick = onRetry)
             }
         }

@@ -15,9 +15,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.unit.dp
 import io.github.takahashirinta.kanesumi.core.insets.metroStatusBarsPadding
 import io.github.takahashirinta.kanesumi.core.theme.LocalMetroColors
+import io.github.takahashirinta.kanesumi.core.theme.LocalMetroDimens
 import io.github.takahashirinta.kanesumi.core.theme.LocalMetroTypography
 import io.github.takahashirinta.kanesumi.core.theme.MetroText
 
@@ -39,7 +39,10 @@ fun MetroAppBar(
     titleStyle: TextStyle = LocalMetroTypography.current.pageHeading,
     titleColor: Color = LocalMetroColors.current.onBackground,
     color: Color = LocalMetroColors.current.background,
-    contentPadding: PaddingValues = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
+    contentPadding: PaddingValues = PaddingValues(
+        horizontal = LocalMetroDimens.current.spaceLarge,
+        vertical = LocalMetroDimens.current.spaceMedium,
+    ),
     applyStatusBarsPadding: Boolean = true,
 ) {
     val base = modifier.fillMaxWidth().background(color)
@@ -51,7 +54,7 @@ fun MetroAppBar(
     ) {
         if (navigationIcon != null) {
             navigationIcon()
-            Spacer(Modifier.width(12.dp))
+            Spacer(Modifier.width(LocalMetroDimens.current.spaceMedium))
         }
         Box(Modifier.weight(1f)) {
             MetroText(text = title, color = titleColor, style = titleStyle)

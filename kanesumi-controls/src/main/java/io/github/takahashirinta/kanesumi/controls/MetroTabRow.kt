@@ -30,6 +30,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.takahashirinta.kanesumi.anim.sokuou.MetroCubic
 import io.github.takahashirinta.kanesumi.core.theme.LocalMetroColors
+import io.github.takahashirinta.kanesumi.core.theme.LocalMetroDimens
 import io.github.takahashirinta.kanesumi.core.theme.MetroText
 
 @Immutable
@@ -58,7 +59,7 @@ fun MetroTabRow(
     activeColor: Color = LocalMetroColors.current.primary,
     inactiveColor: Color = LocalMetroColors.current.onSurfaceVariant,
     indicatorColor: Color = LocalMetroColors.current.primary,
-    heightDp: Dp = 48.dp,
+    heightDp: Dp = LocalMetroDimens.current.controlHeight,
     textStyle: TextStyle = TextStyle(fontSize = 14.sp, fontWeight = FontWeight.Normal),
     activeTextStyle: TextStyle = textStyle.copy(fontWeight = FontWeight.Medium),
 ) {

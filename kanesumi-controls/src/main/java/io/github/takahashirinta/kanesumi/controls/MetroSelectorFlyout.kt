@@ -37,6 +37,7 @@ import androidx.compose.ui.window.PopupPositionProvider
 import androidx.compose.ui.window.PopupProperties
 import io.github.takahashirinta.kanesumi.anim.sokuou.MetroCubic
 import io.github.takahashirinta.kanesumi.core.theme.LocalMetroColors
+import io.github.takahashirinta.kanesumi.core.theme.LocalMetroDimens
 import io.github.takahashirinta.kanesumi.core.theme.LocalMetroTypography
 import io.github.takahashirinta.kanesumi.core.theme.MetroText
 
@@ -164,7 +165,7 @@ private fun SelectorItem(
             text = text,
             color = if (isSelected) activeColor else onSurface,
             style = LocalMetroTypography.current.body,
-            modifier = Modifier.padding(end = 16.dp),
+            modifier = Modifier.padding(end = LocalMetroDimens.current.spaceLarge),
         )
     }
 }

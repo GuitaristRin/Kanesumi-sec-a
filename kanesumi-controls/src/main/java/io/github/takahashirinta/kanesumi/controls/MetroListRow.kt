@@ -19,6 +19,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.github.takahashirinta.kanesumi.core.theme.LocalMetroColors
+import io.github.takahashirinta.kanesumi.core.theme.LocalMetroDimens
 import io.github.takahashirinta.kanesumi.core.theme.LocalMetroTypography
 import io.github.takahashirinta.kanesumi.core.theme.MetroText
 
@@ -43,12 +44,18 @@ fun MetroListRow(
     subtitleColor: Color = LocalMetroColors.current.onSurfaceVariant,
     titleStyle: TextStyle = LocalMetroTypography.current.body,
     subtitleStyle: TextStyle = LocalMetroTypography.current.caption,
-    contentPadding: PaddingValues = PaddingValues(start = 0.dp, end = 16.dp, top = 8.dp, bottom = 8.dp),
+    contentPadding: PaddingValues = PaddingValues(
+        start = 0.dp,
+        end = LocalMetroDimens.current.spaceLarge,
+        top = LocalMetroDimens.current.spaceSmall,
+        bottom = LocalMetroDimens.current.spaceSmall,
+    ),
     titleMaxLines: Int = 1,
     subtitleMaxLines: Int = 1,
 ) {
     val base = modifier.fillMaxWidth()
     val withClick = if (onClick != null) base.clickable(onClick = onClick) else base
+    val gap = LocalMetroDimens.current.spaceMedium
     Row(
         modifier = withClick.padding(contentPadding),
         verticalAlignment = Alignment.CenterVertically,
@@ -56,7 +63,7 @@ fun MetroListRow(
     ) {
         if (leading != null) {
             leading()
-            Spacer(Modifier.width(12.dp))
+            Spacer(Modifier.width(gap))
         }
         Column(modifier = Modifier.weight(1f, fill = true)) {
             MetroText(text = title, color = titleColor, style = titleStyle,
@@ -67,7 +74,7 @@ fun MetroListRow(
             }
         }
         if (trailing != null) {
-            Spacer(Modifier.width(12.dp))
+            Spacer(Modifier.width(gap))
             trailing()
         }
     }

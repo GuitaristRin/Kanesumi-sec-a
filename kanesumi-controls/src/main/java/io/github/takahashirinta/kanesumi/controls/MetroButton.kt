@@ -18,8 +18,8 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.dp
 import io.github.takahashirinta.kanesumi.core.theme.LocalMetroColors
+import io.github.takahashirinta.kanesumi.core.theme.LocalMetroDimens
 import io.github.takahashirinta.kanesumi.core.theme.LocalMetroTypography
 import io.github.takahashirinta.kanesumi.core.theme.MetroIcon
 import io.github.takahashirinta.kanesumi.core.theme.MetroText
@@ -35,13 +35,17 @@ fun MetroButton(
     enabled: Boolean = true,
     containerColor: Color = Color.Unspecified,
     contentColor: Color = Color.Unspecified,
-    contentPadding: PaddingValues = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
+    contentPadding: PaddingValues = PaddingValues(
+        horizontal = LocalMetroDimens.current.spaceLarge,
+        vertical = LocalMetroDimens.current.spaceMedium,
+    ),
     leadingIcon: ImageVector? = null,
-    iconSize: Dp = 18.dp,
+    iconSize: Dp = LocalMetroDimens.current.iconSizeInline,
     textStyle: TextStyle = LocalMetroTypography.current.body,
     kind: MetroButtonKind = MetroButtonKind.Standard,
 ) {
     val colors = LocalMetroColors.current
+    val dimens = LocalMetroDimens.current
     val effectiveContainer = if (containerColor != Color.Unspecified) containerColor else when (kind) {
         MetroButtonKind.Standard -> colors.controlFill
         MetroButtonKind.Accent -> colors.primary
@@ -52,7 +56,7 @@ fun MetroButton(
 
     Row(
         modifier = modifier
-            .heightIn(min = 48.dp)
+            .heightIn(min = dimens.controlHeight)
             .background(effectiveContainer)
             .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
             .padding(contentPadding),
@@ -66,7 +70,7 @@ fun MetroButton(
                 tint = effectiveContent,
                 sizeDp = iconSize,
             )
-            Spacer(Modifier.width(8.dp))
+            Spacer(Modifier.width(dimens.spaceSmall))
         }
         MetroText(
             text = text,

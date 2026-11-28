@@ -28,6 +28,7 @@ import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupProperties
 import io.github.takahashirinta.kanesumi.anim.sokuou.MetroCubic
 import io.github.takahashirinta.kanesumi.core.theme.LocalMetroColors
+import io.github.takahashirinta.kanesumi.core.theme.LocalMetroDimens
 import io.github.takahashirinta.kanesumi.core.theme.LocalMetroTypography
 import io.github.takahashirinta.kanesumi.core.theme.MetroText
 
@@ -67,6 +68,7 @@ fun MetroDropdownMenu(
 ) {
     if (!expanded) return
     val density = LocalDensity.current
+    val dimens = LocalMetroDimens.current
     val appearProgress = remember { Animatable(0f) }
     LaunchedEffect(Unit) {
         appearProgress.animateTo(1f, tween(durationMillis = 180, easing = MetroCubic))
@@ -76,7 +78,7 @@ fun MetroDropdownMenu(
     val transformOriginY = if (alignment == Alignment.TopStart || alignment == Alignment.TopEnd) 1f else 0f
     Popup(
         alignment = alignment,
-        offset = IntOffset(0, with(density) { 8.dp.roundToPx() }),
+        offset = IntOffset(0, with(density) { dimens.spaceSmall.roundToPx() }),
         onDismissRequest = onDismissRequest,
         properties = PopupProperties(focusable = true),
     ) {
@@ -111,17 +113,21 @@ fun MetroDropdownMenuItem(
     textColor: Color = LocalMetroColors.current.onSurface,
     leading: @Composable (() -> Unit)? = null,
     trailing: @Composable (() -> Unit)? = null,
-    contentPadding: PaddingValues = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
+    contentPadding: PaddingValues = PaddingValues(
+        horizontal = LocalMetroDimens.current.spaceLarge,
+        vertical = LocalMetroDimens.current.spaceMedium,
+    ),
 ) {
     val base = modifier.fillMaxWidth()
     val withClick = if (enabled) base.clickable(onClick = onClick) else base
+    val gap = LocalMetroDimens.current.spaceMedium
     Row(
         modifier = withClick.padding(contentPadding),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (leading != null) {
             leading()
-            Spacer(Modifier.padding(end = 12.dp))
+            Spacer(Modifier.padding(end = gap))
         }
         Column(Modifier.weight(1f)) {
             MetroText(
@@ -131,7 +137,7 @@ fun MetroDropdownMenuItem(
             )
         }
         if (trailing != null) {
-            Spacer(Modifier.padding(start = 12.dp))
+            Spacer(Modifier.padding(start = gap))
             trailing()
         }
     }

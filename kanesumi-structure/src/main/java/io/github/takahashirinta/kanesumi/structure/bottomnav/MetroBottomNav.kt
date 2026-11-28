@@ -46,6 +46,7 @@ import io.github.takahashirinta.kanesumi.anim.sokuou.MetroCubic
 import io.github.takahashirinta.kanesumi.anim.sokuou.SokuouTweens
 import io.github.takahashirinta.kanesumi.core.insets.rememberBottomStackReservation
 import io.github.takahashirinta.kanesumi.core.theme.LocalMetroColors
+import io.github.takahashirinta.kanesumi.core.theme.LocalMetroDimens
 import io.github.takahashirinta.kanesumi.core.theme.LocalMetroTypography
 import io.github.takahashirinta.kanesumi.core.theme.MetroIcon
 import io.github.takahashirinta.kanesumi.core.theme.MetroText
@@ -102,8 +103,8 @@ fun MetroBottomNav(
     activeColor: Color = LocalMetroColors.current.onSurface,
     inactiveColor: Color = LocalMetroColors.current.onSurfaceVariant,
     indicatorColor: Color = LocalMetroColors.current.primary,
-    indicatorSize: DpSize = DpSize(24.dp, 2.dp),
-    heightDp: Dp = 56.dp,
+    indicatorSize: DpSize = DpSize(LocalMetroDimens.current.iconSize, 2.dp),
+    heightDp: Dp = LocalMetroDimens.current.navBarHeight,
     autoReserveBottomStack: Boolean = true,
     reservationKey: Any = "kanesumi.metroBottomNav",
     labelMode: MetroBottomNavLabelMode = MetroBottomNavLabelMode.Always,
@@ -183,6 +184,7 @@ private fun RowScope.MetroBottomNavTab(
     onClick: () -> Unit,
 ) {
     val labelStyle = LocalMetroTypography.current.label
+    val iconSize = LocalMetroDimens.current.iconSizeSmall
     val labelAlpha = remember { Animatable(if (selected) 1f else 0f) }
     val labelHeightPx = remember { mutableIntStateOf(0) }
     LaunchedEffect(selected, labelMode) {
@@ -219,13 +221,13 @@ private fun RowScope.MetroBottomNavTab(
                     imageVector = item.icon,
                     contentDescription = null,
                     tint = inactiveColor,
-                    sizeDp = 22.dp,
+                    sizeDp = iconSize,
                 )
                 MetroIcon(
                     imageVector = item.icon,
                     contentDescription = null,
                     tint = activeColor,
-                    sizeDp = 22.dp,
+                    sizeDp = iconSize,
                     modifier = Modifier.graphicsLayer { alpha = activeAlpha() },
                 )
             }

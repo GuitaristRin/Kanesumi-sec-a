@@ -15,8 +15,8 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.dp
 import io.github.takahashirinta.kanesumi.core.theme.LocalMetroColors
+import io.github.takahashirinta.kanesumi.core.theme.LocalMetroDimens
 
 /**
  * Metro 风加载指示器。细线圆环 (3dp stroke),缺 90 度开口,线性旋转 1s/圈。
@@ -32,8 +32,8 @@ import io.github.takahashirinta.kanesumi.core.theme.LocalMetroColors
 fun MetroProgressIndicator(
     modifier: Modifier = Modifier,
     color: Color = LocalMetroColors.current.primary,
-    sizeDp: Dp = 36.dp,
-    strokeDp: Dp = 3.dp,
+    sizeDp: Dp = LocalMetroDimens.current.progressSize,
+    strokeDp: Dp = LocalMetroDimens.current.progressStroke,
 ) {
     val transition = rememberInfiniteTransition(label = "metroProgress")
     val rotation = transition.animateFloat(

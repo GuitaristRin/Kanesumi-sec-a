@@ -18,6 +18,7 @@ import androidx.compose.ui.unit.dp
 import io.github.takahashirinta.kanesumi.core.insets.metroNavigationBarsPadding
 import io.github.takahashirinta.kanesumi.core.insets.rememberBottomStackReservation
 import io.github.takahashirinta.kanesumi.core.theme.LocalMetroColors
+import io.github.takahashirinta.kanesumi.core.theme.LocalMetroDimens
 import io.github.takahashirinta.kanesumi.core.theme.MetroIcon
 import io.github.takahashirinta.kanesumi.core.theme.MetroText
 
@@ -47,6 +48,7 @@ fun MetroChatInputBar(
     measuredHeightDp: Dp = 72.dp,
 ) {
     val colors = LocalMetroColors.current
+    val dimens = LocalMetroDimens.current
     rememberBottomStackReservation(key = reservationKey, heightDp = measuredHeightDp)
 
     Row(
@@ -54,9 +56,9 @@ fun MetroChatInputBar(
             .fillMaxWidth()
             .background(colors.surface)
             .metroNavigationBarsPadding()
-            .padding(horizontal = 8.dp, vertical = 8.dp),
+            .padding(horizontal = dimens.spaceSmall, vertical = dimens.spaceSmall),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
+        horizontalArrangement = Arrangement.spacedBy(dimens.spaceMicro),
     ) {
         MetroTextField(
             value = text,
@@ -69,7 +71,7 @@ fun MetroChatInputBar(
             singleLine = false,
             maxLines = 5,
         )
-        Spacer(Modifier.width(4.dp))
+        Spacer(Modifier.width(dimens.spaceMicro))
         val active = enabled && text.isNotBlank()
         if (sendIcon != null) {
             MetroIconButton(onClick = onSend, enabled = active) {
@@ -77,7 +79,7 @@ fun MetroChatInputBar(
                     imageVector = sendIcon,
                     contentDescription = sendContentDescription,
                     tint = if (active) colors.primary else colors.onSurfaceVariant,
-                    sizeDp = 22.dp,
+                    sizeDp = dimens.iconSizeSmall,
                 )
             }
         } else {

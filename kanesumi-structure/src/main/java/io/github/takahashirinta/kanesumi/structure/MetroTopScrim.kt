@@ -19,6 +19,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.Indication
 import io.github.takahashirinta.kanesumi.core.insets.metroStatusBarsPadding
+import io.github.takahashirinta.kanesumi.core.theme.LocalMetroDimens
 import io.github.takahashirinta.kanesumi.core.theme.MetroIcon
 
 /**
@@ -40,9 +41,10 @@ fun MetroTopScrim(
     scrimHeightDp: Dp = 120.dp,
     scrimAlphaTop: Float = 0.55f,
     iconColor: Color = Color.White,
-    iconSizeDp: Dp = 24.dp,
+    iconSizeDp: Dp = LocalMetroDimens.current.iconSize,
     indication: Indication? = null,
 ) {
+    val dimens = LocalMetroDimens.current
     Box(modifier = modifier.fillMaxWidth()) {
         // Gradient scrim
         Box(
@@ -61,8 +63,8 @@ fun MetroTopScrim(
             modifier = Modifier
                 .align(alignment)
                 .metroStatusBarsPadding()
-                .padding(horizontal = 4.dp, vertical = 4.dp)
-                .size(48.dp)
+                .padding(horizontal = dimens.spaceMicro, vertical = dimens.spaceMicro)
+                .size(dimens.touchTarget)
                 .clickable(
                     interactionSource = remember { MutableInteractionSource() },
                     indication = indication,

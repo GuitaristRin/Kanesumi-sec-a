@@ -7,7 +7,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.dp
+import io.github.takahashirinta.kanesumi.core.theme.LocalMetroDimens
 
 /**
  * Metro 风图标按钮。48dp 触控区(无障碍最低尺寸),无背板、无圆角。
@@ -22,7 +22,7 @@ fun MetroIconButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
-    touchTargetDp: Dp = 48.dp,
+    touchTargetDp: Dp = LocalMetroDimens.current.touchTarget,
     content: @Composable () -> Unit,
 ) {
     Box(

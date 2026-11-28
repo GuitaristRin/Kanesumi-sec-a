@@ -24,6 +24,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import io.github.takahashirinta.kanesumi.core.theme.LocalMetroColors
+import io.github.takahashirinta.kanesumi.core.theme.LocalMetroDimens
 import io.github.takahashirinta.kanesumi.core.theme.LocalMetroTypography
 import io.github.takahashirinta.kanesumi.core.theme.MetroText
 
@@ -53,7 +54,10 @@ fun MetroTextField(
     minLines: Int = 1,
     visualTransformation: VisualTransformation = VisualTransformation.None,
     textStyle: TextStyle = LocalMetroTypography.current.body,
-    contentPadding: PaddingValues = PaddingValues(horizontal = 12.dp, vertical = 12.dp),
+    contentPadding: PaddingValues = PaddingValues(
+        horizontal = LocalMetroDimens.current.spaceMedium,
+        vertical = LocalMetroDimens.current.spaceMedium,
+    ),
     containerColor: Color = LocalMetroColors.current.controlFill,
     cursorColor: Color = LocalMetroColors.current.primary,
 ) {
