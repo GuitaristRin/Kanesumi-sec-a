@@ -1,11 +1,13 @@
 package io.github.takahashirinta.kanesumi.core.theme
 
 import android.content.Context
-import android.content.res.Configuration
 import android.os.Build
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.colorspace.ColorSpaces
 import androidx.compose.ui.graphics.luminance
+import kotlin.math.pow
+import kotlin.math.roundToInt
 
 val DefaultMetroAccent = Color(0xFF2D6FE0)
 
@@ -39,20 +41,22 @@ data class MetroColors(
         fun dark(accent: Color = DefaultMetroAccent): MetroColors = MetroColors(primary = lightAccent(accent))
 
         /**
-         * 试验性 Material You 完整映射：API 31+ 从框架公开资源 `@android:color/system_*`
-         * 读壁纸派生色，映射进 MetroColors 的语义槽。不经 material3 —— 库的零 M3 铁律
-         * 不破；框架资源本身是 API 31 起公开的稳定面。
+         * 试验性 Material You 完整映射：读框架公开资源 `@android:color/system_*`
+         * 的壁纸派生色，映射进 MetroColors 的语义槽。不经 material3 —— 库的零 M3
+         * 铁律不破；资源本身是公开 API 面。
          *
-         * 档位模型（依据 android-36 平台 jar 的 resources.arsc 实测浅色值 +
-         * tone 反转推深色，逐槽记录见 docs/research/2026-11-28-material-you-mapping.md）：
-         * - 浅色 config：shade N ≈ tone (100 − N/10)，如 accent1_600 = tone 40；
-         * - 深色 config：中性档 tone 反转（shade N ≈ tone N/10），accent 档不变；
-         *   故深色 background 取 neutral1_10（≈tone 10 的近黑），onBackground 取
-         *   neutral1_900（≈tone 90 的浅灰）。深色实际观感是真机验收点。
+         * 机制（真机 dump + material3 源码双重核实，见
+         * docs/research/2026-11-28-material-you-mapping.md）：
+         * - **API 34+**：深浅色是成对的独立资源（`system_background_light` /
+         *   `system_background_dark` 等），任意配置下都能读，没有极性耦合；
+         *   逐槽取 material3 `dynamicLight/DarkColorScheme34` 的同名槽位。
+         * - **API 31-33**：只有 0/10/50/…/1000 十三档固定 tone 阶梯
+         *   （shade N ≈ tone 100−N/10，与 config 无关——真机实测夜模式下
+         *   neutral1_10 仍是近白，勿信「夜模式 tone 反转」的以讹传讹）。
+         *   m3 的做法是对缺档（98/6 等）用 CIE L* 色调手术在 shade-600 的
+         *   色相色度上补档，照搬其公式（Apache-2.0）。
          *
-         * 与 m3 的三处刻意分歧，都源自 Kanesumi 自己的设计语言：
-         * - surface（浅色）取 neutral1_0 而非与 background 同档 —— 保留 Kanesumi
-         *   「表面比背景亮一档」的层级；
+         * 与 m3 的两处刻意分歧，都源自 Kanesumi 自己的设计语言：
          * - onPrimary 用 [metroContentColorFor] 按亮度选黑白 —— Ncrust 验证过的
          *   对比度做法，不信任 onPrimary 固定配对在极端强调色下的表现；
          * - pressTint / controlFill 沿用 light()/dark() 的极性模板 —— 按压反馈与
@@ -61,38 +65,74 @@ data class MetroColors(
          * 返回 null 当 SDK < 31：没有权威取色来源，回落策略（用哪个预设）是宿主
          * 的产品决策，库不代答。壁纸变更不会自动触发重组，强调色在下次进入主题
          * 时刷新 —— 与 material3 动态色的行为一致。
-         *
-         * 读取 config 必须钉死极性：system_* 资源按 uiMode 配置解析（夜模式下
-         * 中性档 tone 反转），而宿主的深浅常常由设置驱动、与系统夜模式相反 ——
-         * 直接用宿主 context 读，浅色系统里读出夜色板、反之亦然，整板全错
-         * （真机实锤过）。createConfigurationContext 把 uiMode 与 [dark] 对齐。
          */
-        fun system(context: Context, dark: Boolean): MetroColors? {
-            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return null
-            val config = Configuration(context.resources.configuration)
-            config.uiMode = (config.uiMode and Configuration.UI_MODE_NIGHT_MASK.inv()) or
-                (if (dark) Configuration.UI_MODE_NIGHT_YES else Configuration.UI_MODE_NIGHT_NO)
-            val themed = context.createConfigurationContext(config)
-            fun shade(id: Int): Color = Color(themed.resources.getColor(id, themed.theme))
+        fun system(context: Context, dark: Boolean): MetroColors? = when {
+            Build.VERSION.SDK_INT >= 34 -> fromPairedResources(context, dark)
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> fromTonalShades(context, dark)
+            else -> null
+        }
+
+        /** API 34+：深浅色成对资源直读，槽位对齐 material3 dynamicColorScheme34。 */
+        private fun fromPairedResources(context: Context, dark: Boolean): MetroColors {
+            fun shade(id: Int): Color = Color(context.resources.getColor(id, context.theme))
             return if (dark) MetroColors(
-                background = shade(android.R.color.system_neutral1_10),
-                surface = shade(android.R.color.system_neutral2_10),
-                surfaceVariant = shade(android.R.color.system_neutral2_300),
-                divider = shade(android.R.color.system_neutral2_300),
-                primary = shade(android.R.color.system_accent1_200),
-                onBackground = shade(android.R.color.system_neutral1_900),
-                onSurface = shade(android.R.color.system_neutral1_900),
-                onSurfaceVariant = shade(android.R.color.system_neutral2_800),
+                background = shade(android.R.color.system_background_dark),
+                surface = shade(android.R.color.system_surface_dark),
+                surfaceVariant = shade(android.R.color.system_surface_variant_dark),
+                divider = shade(android.R.color.system_outline_variant_dark),
+                primary = shade(android.R.color.system_primary_dark),
+                onBackground = shade(android.R.color.system_on_background_dark),
+                onSurface = shade(android.R.color.system_on_surface_dark),
+                onSurfaceVariant = shade(android.R.color.system_on_surface_variant_dark),
                 pressTint = Color(0x22FFFFFF),
             ) else MetroColors(
-                background = shade(android.R.color.system_neutral1_50),
-                surface = shade(android.R.color.system_neutral1_0),
-                surfaceVariant = shade(android.R.color.system_neutral2_100),
-                divider = shade(android.R.color.system_neutral2_200),
-                primary = shade(android.R.color.system_accent1_600),
-                onBackground = shade(android.R.color.system_neutral1_900),
-                onSurface = shade(android.R.color.system_neutral1_900),
-                onSurfaceVariant = shade(android.R.color.system_neutral2_700),
+                background = shade(android.R.color.system_background_light),
+                surface = shade(android.R.color.system_surface_light),
+                surfaceVariant = shade(android.R.color.system_surface_variant_light),
+                divider = shade(android.R.color.system_outline_variant_light),
+                primary = shade(android.R.color.system_primary_light),
+                onBackground = shade(android.R.color.system_on_background_light),
+                onSurface = shade(android.R.color.system_on_surface_light),
+                onSurfaceVariant = shade(android.R.color.system_on_surface_variant_light),
+                pressTint = Color(0x22000000),
+                controlFill = Color.Black.copy(alpha = 0.2f),
+            )
+        }
+
+        /**
+         * API 31-33：固定 tone 阶梯 + 缺档补 tone。MetroColors 用到的槽位取
+         * material3 `dynamicLight/DarkColorScheme31` 的同名槽位
+         * （primary = accent 阶梯 40/80，其余全走 neutralVariant 阶梯）。
+         */
+        private fun fromTonalShades(context: Context, dark: Boolean): MetroColors {
+            fun shade(id: Int): Color = Color(context.resources.getColor(id, context.theme))
+            val primary40 = shade(android.R.color.system_accent1_600)
+            val primary80 = shade(android.R.color.system_accent1_200)
+            val variant98 = shade(android.R.color.system_neutral2_600).withTone(98f)
+            val variant90 = shade(android.R.color.system_neutral2_100)
+            val variant80 = shade(android.R.color.system_neutral2_200)
+            val variant30 = shade(android.R.color.system_neutral2_700)
+            val variant10 = shade(android.R.color.system_neutral2_900)
+            val variant6 = shade(android.R.color.system_neutral2_600).withTone(6f)
+            return if (dark) MetroColors(
+                background = variant6,
+                surface = variant6,
+                surfaceVariant = variant30,
+                divider = variant30,
+                primary = primary80,
+                onBackground = variant90,
+                onSurface = variant90,
+                onSurfaceVariant = variant80,
+                pressTint = Color(0x22FFFFFF),
+            ) else MetroColors(
+                background = variant98,
+                surface = variant98,
+                surfaceVariant = variant90,
+                divider = variant80,
+                primary = primary40,
+                onBackground = variant10,
+                onSurface = variant10,
+                onSurfaceVariant = variant30,
                 pressTint = Color(0x22000000),
                 controlFill = Color.Black.copy(alpha = 0.2f),
             )
@@ -135,4 +175,40 @@ private fun lightAccent(base: Color): Color {
     val saturation = if (high == 0f) 0f else delta / high
     return Color.hsv(hue, (saturation * if (scaled > 1f) 2f - scaled else 1f).coerceIn(0f, 1f),
         scaled.coerceIn(0f, 1f), base.alpha)
+}
+
+/**
+ * 把颜色重定到 CIE L* = [tone]，保色相与色度。API 31-33 的 shade 阶梯缺
+ * 98/6 这类 tone，m3 的补档法就是在 shade-600 的 Lab 坐标上改 L* ——
+ * 公式移植自 material3 DynamicTonalPalette.android.kt 的 setLuminance（AOSP，
+ * Apache-2.0），含 monet 的 labInvf / delinearized 助手。
+ */
+private fun Color.withTone(tone: Float): Color {
+    if ((tone < 0.0001f) or (tone > 99.9999f)) {
+        val y = 100f * labInvf((tone + 16f) / 116f)
+        val component = delinearized(y)
+        return Color(component, component, component)
+    }
+    val sLab = convert(ColorSpaces.CieLab)
+    return Color(tone, sLab.component2(), sLab.component3(), colorSpace = ColorSpaces.CieLab)
+        .convert(ColorSpaces.Srgb)
+}
+
+/** monet ColorUtil.java 的 L* 反函数，见 m3 同名私有实现。 */
+private fun labInvf(ft: Float): Float {
+    val e = 216f / 24389f
+    val kappa = 24389f / 27f
+    val ft3 = ft * ft * ft
+    return if (ft3 > e) ft3 else (116f * ft - 16f) / kappa
+}
+
+/** monet ColorUtils.java 的去线性化，见 m3 同名私有实现。 */
+private fun delinearized(rgbComponent: Float): Int {
+    val normalized = rgbComponent / 100f
+    val d: Double = if (normalized <= 0.0031308f) {
+        (normalized * 12.92f).toDouble()
+    } else {
+        1.055 * normalized.toDouble().pow(1.0 / 2.4) - 0.055
+    }
+    return (d * 255.0).roundToInt().coerceIn(0, 255)
 }

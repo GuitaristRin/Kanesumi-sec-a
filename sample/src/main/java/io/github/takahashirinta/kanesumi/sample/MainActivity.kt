@@ -1,6 +1,7 @@
 package io.github.takahashirinta.kanesumi.sample
 
 import android.os.Bundle
+import android.util.Log
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.BackHandler
 import androidx.activity.ComponentActivity
@@ -94,6 +95,9 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        // 试验期诊断：启动即把两个极性的档位实值打进 logcat（tag MetroDynamic），
+        // 供 docs/research/2026-11-28-material-you-mapping.md 的 tone 模型核对。
+        Log.d("MetroDynamic", dynamicShadeDump(this))
         setContent {
             var dark by rememberSaveable { mutableStateOf(false) }
             MetroTheme(colors = if (dark) MetroColors.dark() else MetroColors.light()) {
