@@ -44,6 +44,7 @@ error（无 error 角色体系，暂不引入）。
 
 ## 实现落点
 
-- `kanesumi-core/theme/MetroDynamicColors.kt`：`MetroColors.system(context, dark)`，
-  API < 31 返回 null，回落由宿主定。
+- `kanesumi-core/theme/MetroColors.kt` 伴生对象：`MetroColors.system(context, dark)`，
+  API < 31 返回 null，回落由宿主定。曾以独立文件的伴生扩展落地，消费方只 import
+  `MetroColors` 类时扩展不进作用域（PezMax-One 接线实测），归位进伴生对象。
 - sample：动态色页（预设 vs 跟随系统并排），截图走 `tools/run_limited.py` 串行约束。
