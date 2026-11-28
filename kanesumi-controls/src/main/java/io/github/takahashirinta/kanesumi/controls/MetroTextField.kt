@@ -3,6 +3,7 @@ package io.github.takahashirinta.kanesumi.controls
 import androidx.compose.foundation.background
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.indication
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
@@ -40,6 +41,10 @@ import io.github.takahashirinta.kanesumi.core.theme.MetroText
  *
  * 图标 / 前后缀 / 错误态都不内置 -- 没有真实用例驱动,避免预抽象。需要时用
  * Box 包一层自己拼。
+ *
+ * keyboardOptions 透传 BasicTextField -- 登录/验证码这类场景要指定
+ * keyboardType / imeAction,没有它调用方就得绕回 BasicTextField 或用
+ * 兼容层垫。追加在旧参数之后,保持既有调用兼容。
  */
 @Composable
 fun MetroTextField(
@@ -53,6 +58,7 @@ fun MetroTextField(
     maxLines: Int = if (singleLine) 1 else Int.MAX_VALUE,
     minLines: Int = 1,
     visualTransformation: VisualTransformation = VisualTransformation.None,
+    keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
     textStyle: TextStyle = LocalMetroTypography.current.body,
     contentPadding: PaddingValues = PaddingValues(
         horizontal = LocalMetroDimens.current.spaceMedium,
@@ -100,6 +106,7 @@ fun MetroTextField(
             maxLines = maxLines,
             minLines = minLines,
             visualTransformation = visualTransformation,
+            keyboardOptions = keyboardOptions,
             cursorBrush = SolidColor(cursorColor),
         )
     }
