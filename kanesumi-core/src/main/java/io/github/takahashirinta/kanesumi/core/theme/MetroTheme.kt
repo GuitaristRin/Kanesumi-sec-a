@@ -14,6 +14,7 @@ val LocalMetroTypography = staticCompositionLocalOf { MetroTypography() }
 fun MetroTheme(
     colors: MetroColors = MetroColors.light(),
     typography: MetroTypography = MetroTypography(),
+    dimens: MetroDimens = MetroDimens(),
     content: @Composable () -> Unit,
 ) {
     // MetroIndication uses the theme's pressTint. Rebuild the indication if pressTint
@@ -22,6 +23,7 @@ fun MetroTheme(
     CompositionLocalProvider(
         LocalMetroColors provides colors,
         LocalMetroTypography provides typography,
+        LocalMetroDimens provides dimens,
         LocalIndication provides indication,
     ) {
         content()

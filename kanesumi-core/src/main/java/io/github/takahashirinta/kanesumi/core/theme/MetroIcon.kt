@@ -27,7 +27,7 @@ fun MetroIcon(
     contentDescription: String?,
     modifier: Modifier = Modifier,
     tint: Color = LocalMetroColors.current.onSurface,
-    sizeDp: Dp = 24.dp,
+    sizeDp: Dp = LocalMetroDimens.current.iconSize,
 ) {
     val painter = rememberVectorPainter(imageVector)
     val semanticsModifier = if (contentDescription != null) {
