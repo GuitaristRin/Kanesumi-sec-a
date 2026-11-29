@@ -56,7 +56,7 @@ import io.github.takahashirinta.kanesumi.core.theme.MetroText
  * 2. 内部 LazyColumn 打开时 scrollToItem(selectedIndex) 并设 positive
  *    scrollOffset 把选中项推到 viewport 中间 —— 这样弹层中心 = 选中项 =
  *    锚点中心,视觉连续
- * 3. 弹层高度 heightIn(max = maxHeightDp),长列表(语言 15 项)自动 clamp +
+ * 3. 弹层高度 heightIn(max = maxHeight),长列表(语言 15 项)自动 clamp +
  *    保持滚动;短列表(音质 5 项)按内容高
  * 4. transformOrigin(0.5, 0.5) 让展开动画从中心(即选中项/锚点)向外放大,
  *    强化"从锚点长出"的视觉隐喻
@@ -72,17 +72,17 @@ fun MetroSelectorFlyout(
     selectedIndex: Int,
     onSelect: (Int) -> Unit,
     modifier: Modifier = Modifier,
-    itemHeightDp: Dp = 44.dp,
-    maxWidthDp: Dp = 320.dp,
-    maxHeightDp: Dp = 400.dp,
+    itemHeight: Dp = 44.dp,
+    maxWidth: Dp = 320.dp,
+    maxHeight: Dp = 400.dp,
     containerColor: Color = LocalMetroColors.current.surfaceVariant,
-    activeColor: Color = LocalMetroColors.current.primary,
+    selectedColor: Color = LocalMetroColors.current.primary,
     horizontalAlignment: Alignment.Horizontal = Alignment.End,
 ) {
     if (!expanded) return
     val density = LocalDensity.current
-    val itemHeightPx = with(density) { itemHeightDp.roundToPx() }
-    val maxHeightPx = with(density) { maxHeightDp.roundToPx() }
+    val itemHeightPx = with(density) { itemHeight.roundToPx() }
+    val maxHeightPx = with(density) { maxHeight.roundToPx() }
 
     val appearProgress = remember { Animatable(0f) }
     LaunchedEffect(Unit) {
@@ -110,8 +110,8 @@ fun MetroSelectorFlyout(
         LazyColumn(
             state = listState,
             modifier = modifier
-                .widthIn(max = maxWidthDp)
-                .heightIn(max = maxHeightDp)
+                .widthIn(max = maxWidth)
+                .heightIn(max = maxHeight)
                 .graphicsLayer {
                     alpha = appearProgress.value
                     scaleY = 0.92f + 0.08f * appearProgress.value
@@ -124,8 +124,8 @@ fun MetroSelectorFlyout(
                 SelectorItem(
                     text = option,
                     isSelected = index == selectedIndex,
-                    itemHeightDp = itemHeightDp,
-                    activeColor = activeColor,
+                    itemHeight = itemHeight,
+                    selectedColor = selectedColor,
                     onClick = {
                         onSelect(index)
                         onDismissRequest()
@@ -140,15 +140,15 @@ fun MetroSelectorFlyout(
 private fun SelectorItem(
     text: String,
     isSelected: Boolean,
-    itemHeightDp: Dp,
-    activeColor: Color,
+    itemHeight: Dp,
+    selectedColor: Color,
     onClick: () -> Unit,
 ) {
     val onSurface = LocalMetroColors.current.onSurface
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .height(itemHeightDp)
+            .height(itemHeight)
             .clickable(onClick = onClick),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -158,12 +158,12 @@ private fun SelectorItem(
             modifier = Modifier
                 .width(3.dp)
                 .fillMaxHeight()
-                .background(if (isSelected) activeColor else Color.Transparent),
+                .background(if (isSelected) selectedColor else Color.Transparent),
         )
         Spacer(Modifier.width(13.dp))
         MetroText(
             text = text,
-            color = if (isSelected) activeColor else onSurface,
+            color = if (isSelected) selectedColor else onSurface,
             style = LocalMetroTypography.current.body,
             modifier = Modifier.padding(end = LocalMetroDimens.current.spaceLarge),
         )

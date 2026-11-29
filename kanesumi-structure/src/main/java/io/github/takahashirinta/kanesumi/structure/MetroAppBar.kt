@@ -25,7 +25,7 @@ import io.github.takahashirinta.kanesumi.core.theme.MetroText
  * Metro 风顶栏。34sp Regular 页面标题(pageHeading typography),取代 M3
  * TopAppBar 的 Surface + elevation + 缩合动画等重型语义。
  *
- * 默认 color = background —— 与页面底色同色,看不见栏但吃掉 status bar 的
+ * 默认 containerColor = background —— 与页面底色同色,看不见栏但吃掉 status bar 的
  * padding。想要"显式栏"传 surface / primary 等。navigationIcon 和 actions
  * 都是 slot,不填就没有,不占位。applyStatusBarsPadding = true 时内层自动
  * .metroStatusBarsPadding() —— 内容侧调用方就不用手写。
@@ -38,14 +38,14 @@ fun MetroAppBar(
     actions: @Composable RowScope.() -> Unit = {},
     titleStyle: TextStyle = LocalMetroTypography.current.pageHeading,
     titleColor: Color = LocalMetroColors.current.onBackground,
-    color: Color = LocalMetroColors.current.background,
+    containerColor: Color = LocalMetroColors.current.background,
     contentPadding: PaddingValues = PaddingValues(
         horizontal = LocalMetroDimens.current.spaceLarge,
         vertical = LocalMetroDimens.current.spaceMedium,
     ),
     applyStatusBarsPadding: Boolean = true,
 ) {
-    val base = modifier.fillMaxWidth().background(color)
+    val base = modifier.fillMaxWidth().background(containerColor)
     val withInset = if (applyStatusBarsPadding) base.metroStatusBarsPadding() else base
     Row(
         modifier = withInset.padding(contentPadding),

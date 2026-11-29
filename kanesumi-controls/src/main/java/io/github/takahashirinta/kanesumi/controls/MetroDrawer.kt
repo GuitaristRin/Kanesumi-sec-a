@@ -49,13 +49,13 @@ fun MetroDrawer(
     onDismiss: () -> Unit,
     modifier: Modifier = Modifier,
     scrimAlpha: Float = 0.6f,
-    drawerColor: Color = LocalMetroColors.current.surface,
-    drawerWidth: Dp = 280.dp,
+    containerColor: Color = LocalMetroColors.current.surface,
+    width: Dp = 280.dp,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val progress = remember { Animatable(0f) }
     val coroutineScope = rememberCoroutineScope()
-    var drawerWidthPx by remember { mutableStateOf(0f) }
+    var widthPx by remember { mutableStateOf(0f) }
 
     LaunchedEffect(Unit) {
         progress.animateTo(1f, SokuouTweens.SheetAppear)
@@ -83,11 +83,11 @@ fun MetroDrawer(
         Column(
             modifier = Modifier
                 .align(Alignment.CenterStart)
-                .width(drawerWidth)
+                .width(width)
                 .fillMaxHeight()
-                .onSizeChanged { drawerWidthPx = it.width.toFloat() }
-                .graphicsLayer { translationX = -drawerWidthPx * (1f - progress.value) }
-                .background(drawerColor)
+                .onSizeChanged { widthPx = it.width.toFloat() }
+                .graphicsLayer { translationX = -widthPx * (1f - progress.value) }
+                .background(containerColor)
                 .metroSystemBarsPadding(),
         ) {
             content()

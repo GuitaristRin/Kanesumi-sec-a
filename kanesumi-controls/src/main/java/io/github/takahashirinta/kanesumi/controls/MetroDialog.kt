@@ -23,9 +23,9 @@ import io.github.takahashirinta.kanesumi.core.theme.LocalMetroColors
  * 非 M3),提供直角矩形 surface 容器 -- 无圆角、无 elevation、无默认 padding,
  * 调用方在 content 里用 MetroDivider / MetroListRow 等拼菜单式内容。
  *
- * usePlatformDefaultWidth = false 让我们用 widthDp 精确控宽,避免平台默认
+ * usePlatformDefaultWidth = false 让我们用 width 精确控宽,避免平台默认
  * 把 dialog 撑到不合理宽度。默认 280dp,约对应 Ncrust PlayAllDialog 的视觉
- * 宽度;覆盖 widthDp 即可。
+ * 宽度;覆盖 width 即可。
  *
  * 取代 M3 AlertDialog (圆角 + 按钮 row 布局 + tonal elevation) -- Metro
  * 对话框更接近"菜单列":一列直角行 + 分隔线,没有显式确认/取消按钮槽。
@@ -38,7 +38,7 @@ import io.github.takahashirinta.kanesumi.core.theme.LocalMetroColors
 fun MetroDialog(
     onDismissRequest: () -> Unit,
     modifier: Modifier = Modifier,
-    widthDp: Dp = 280.dp,
+    width: Dp = 280.dp,
     containerColor: Color = LocalMetroColors.current.surface,
     content: @Composable ColumnScope.() -> Unit,
 ) {
@@ -50,7 +50,7 @@ fun MetroDialog(
         LaunchedEffect(Unit) { progress.animateTo(1f, SokuouTweens.SheetAppear) }
         Column(
             modifier = modifier
-                .width(widthDp)
+                .width(width)
                 .graphicsLayer {
                     val t = progress.value
                     alpha = t

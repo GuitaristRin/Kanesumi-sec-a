@@ -33,6 +33,7 @@ fun MetroButton(
     text: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    kind: MetroButtonKind = MetroButtonKind.Standard,
     enabled: Boolean = true,
     containerColor: Color = Color.Unspecified,
     contentColor: Color = Color.Unspecified,
@@ -43,7 +44,6 @@ fun MetroButton(
     leadingIcon: ImageVector? = null,
     iconSize: Dp = LocalMetroDimens.current.iconSizeInline,
     textStyle: TextStyle = LocalMetroTypography.current.body,
-    kind: MetroButtonKind = MetroButtonKind.Standard,
 ) {
     val colors = LocalMetroColors.current
     val dimens = LocalMetroDimens.current
@@ -69,7 +69,7 @@ fun MetroButton(
                 imageVector = leadingIcon,
                 contentDescription = null,
                 tint = effectiveContent,
-                sizeDp = iconSize,
+                size = iconSize,
             )
             Spacer(Modifier.width(dimens.spaceSmall))
         }

@@ -92,25 +92,25 @@ enum class MetroBottomNavLabelMode {
  * [labelMode] 默认 Always,保留原布局;Never 只布局居中的 22dp 图标,可配 48dp 高度。
  * SelectedOnly 的标签以 QuickSwitch 叠层 alpha 切换,未选中图标回到垂直中心。
  * 隐藏文字不进入语义树,tab 始终以 item.label 命名。左右键按视觉相邻顺序移焦
- * (含 RTL),确认键才触发 onSelected;焦点框由 LocalIndication 提供。
+ * (含 RTL),确认键才触发 onSelect;焦点框由 LocalIndication 提供。
  */
 @Composable
 fun MetroBottomNav(
     items: List<MetroBottomNavItem>,
     selectedIndex: Int,
-    onSelected: (Int) -> Unit,
+    onSelect: (Int) -> Unit,
     modifier: Modifier = Modifier,
-    activeColor: Color = LocalMetroColors.current.onSurface,
-    inactiveColor: Color = LocalMetroColors.current.onSurfaceVariant,
+    selectedColor: Color = LocalMetroColors.current.onSurface,
+    unselectedColor: Color = LocalMetroColors.current.onSurfaceVariant,
     indicatorColor: Color = LocalMetroColors.current.primary,
     indicatorSize: DpSize = DpSize(LocalMetroDimens.current.iconSize, 2.dp),
-    heightDp: Dp = LocalMetroDimens.current.navBarHeight,
+    height: Dp = LocalMetroDimens.current.navBarHeight,
     autoReserveBottomStack: Boolean = true,
     reservationKey: Any = "kanesumi.metroBottomNav",
     labelMode: MetroBottomNavLabelMode = MetroBottomNavLabelMode.Always,
 ) {
     if (autoReserveBottomStack) {
-        rememberBottomStackReservation(reservationKey, heightDp)
+        rememberBottomStackReservation(reservationKey, height)
     }
 
     val indicatorProgress = remember { Animatable(selectedIndex.toFloat()) }
@@ -127,7 +127,7 @@ fun MetroBottomNav(
     BoxWithConstraints(
         modifier = modifier
             .fillMaxWidth()
-            .height(heightDp),
+            .height(height),
     ) {
         val density = LocalDensity.current
         val itemCount = items.size.coerceAtLeast(1)
@@ -139,8 +139,8 @@ fun MetroBottomNav(
             items.forEachIndexed { index, item ->
                 MetroBottomNavTab(
                     item = item,
-                    activeColor = activeColor,
-                    inactiveColor = inactiveColor,
+                    selectedColor = selectedColor,
+                    unselectedColor = unselectedColor,
                     selected = selectedIndex == index,
                     labelMode = labelMode,
                     modifier = Modifier
@@ -155,7 +155,7 @@ fun MetroBottomNav(
                     activeAlpha = {
                         (1f - abs(indicatorProgress.value - index.toFloat())).coerceIn(0f, 1f)
                     },
-                    onClick = { onSelected(index) },
+                    onClick = { onSelect(index) },
                 )
             }
         }
@@ -175,8 +175,8 @@ fun MetroBottomNav(
 @Composable
 private fun RowScope.MetroBottomNavTab(
     item: MetroBottomNavItem,
-    activeColor: Color,
-    inactiveColor: Color,
+    selectedColor: Color,
+    unselectedColor: Color,
     selected: Boolean,
     labelMode: MetroBottomNavLabelMode,
     modifier: Modifier,
@@ -220,14 +220,14 @@ private fun RowScope.MetroBottomNavTab(
                 MetroIcon(
                     imageVector = item.icon,
                     contentDescription = null,
-                    tint = inactiveColor,
-                    sizeDp = iconSize,
+                    tint = unselectedColor,
+                    size = iconSize,
                 )
                 MetroIcon(
                     imageVector = item.icon,
                     contentDescription = null,
-                    tint = activeColor,
-                    sizeDp = iconSize,
+                    tint = selectedColor,
+                    size = iconSize,
                     modifier = Modifier.graphicsLayer { alpha = activeAlpha() },
                 )
             }
@@ -243,12 +243,12 @@ private fun RowScope.MetroBottomNavTab(
                 ) {
                     MetroText(
                         text = item.label,
-                        color = inactiveColor,
+                        color = unselectedColor,
                         style = labelStyle,
                     )
                     MetroText(
                         text = item.label,
-                        color = activeColor,
+                        color = selectedColor,
                         style = labelStyle,
                         modifier = Modifier.graphicsLayer { alpha = activeAlpha() },
                     )

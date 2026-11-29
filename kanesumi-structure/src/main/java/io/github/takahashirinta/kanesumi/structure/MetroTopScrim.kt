@@ -38,10 +38,10 @@ fun MetroTopScrim(
     contentDescription: String,
     modifier: Modifier = Modifier,
     alignment: Alignment = Alignment.TopStart,
-    scrimHeightDp: Dp = 120.dp,
+    scrimHeight: Dp = 120.dp,
     scrimAlphaTop: Float = 0.55f,
     iconColor: Color = Color.White,
-    iconSizeDp: Dp = LocalMetroDimens.current.iconSize,
+    iconSize: Dp = LocalMetroDimens.current.iconSize,
     indication: Indication? = null,
 ) {
     val dimens = LocalMetroDimens.current
@@ -50,7 +50,7 @@ fun MetroTopScrim(
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(scrimHeightDp)
+                .height(scrimHeight)
                 .background(
                     Brush.verticalGradient(
                         0f to Color.Black.copy(alpha = scrimAlphaTop),
@@ -76,7 +76,7 @@ fun MetroTopScrim(
                 imageVector = icon,
                 contentDescription = contentDescription,
                 tint = iconColor,
-                sizeDp = iconSizeDp,
+                size = iconSize,
             )
         }
     }

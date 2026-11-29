@@ -22,12 +22,12 @@ fun MetroIconButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
-    touchTargetDp: Dp = LocalMetroDimens.current.touchTarget,
+    size: Dp = LocalMetroDimens.current.touchTarget,
     content: @Composable () -> Unit,
 ) {
     Box(
         modifier = modifier
-            .size(touchTargetDp)
+            .size(size)
             .clickable(enabled = enabled, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {

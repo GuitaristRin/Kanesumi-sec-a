@@ -113,8 +113,8 @@ internal fun FocusSmallScreenDemo(
                 MetroBottomNav(
                     items = items,
                     selectedIndex = previewSelected,
-                    onSelected = { previewSelected = it },
-                    heightDp = heightDp,
+                    onSelect = { previewSelected = it },
+                    height = heightDp,
                     labelMode = mode,
                     autoReserveBottomStack = false,
                 )

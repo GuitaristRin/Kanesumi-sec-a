@@ -33,14 +33,14 @@ import io.github.takahashirinta.kanesumi.core.theme.LocalMetroColors
 fun MetroShell(
     modifier: Modifier = Modifier,
     bottomBar: @Composable (() -> Unit)? = null,
-    background: Color = LocalMetroColors.current.background,
+    containerColor: Color = LocalMetroColors.current.background,
     content: @Composable BoxScope.() -> Unit,
 ) {
     MetroBottomStackScope {
         Box(
             modifier = modifier
                 .fillMaxSize()
-                .background(background),
+                .background(containerColor),
         ) {
             content()
             if (bottomBar != null) {

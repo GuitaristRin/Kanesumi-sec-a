@@ -14,16 +14,16 @@ import io.github.takahashirinta.kanesumi.core.theme.LocalMetroColors
  * 得到直角闪切反馈。
  *
  * 默认色 = LocalMetroColors.surface。想要 surfaceVariant / primary 底,直接
- * 传对应 color。
+ * 传对应 containerColor。
  */
 @Composable
 fun MetroSurface(
     modifier: Modifier = Modifier,
-    color: Color = LocalMetroColors.current.surface,
+    containerColor: Color = LocalMetroColors.current.surface,
     onClick: (() -> Unit)? = null,
     content: @Composable () -> Unit,
 ) {
-    val base = modifier.background(color)
+    val base = modifier.background(containerColor)
     val withClick = if (onClick != null) base.clickable(onClick = onClick) else base
     Box(withClick) { content() }
 }

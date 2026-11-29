@@ -12,11 +12,11 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import io.github.takahashirinta.kanesumi.core.theme.LocalMetroDimens
 
-/** 参 Ncrust ResponsiveContent：手机限宽、宽屏铺开；显式 maxWidthDp 仍在所有宽度生效。 */
+/** 参 Ncrust ResponsiveContent：手机限宽、宽屏铺开；显式 maxWidth 仍在所有宽度生效。 */
 @Composable
 fun MetroResponsiveContent(
     modifier: Modifier = Modifier,
-    maxWidthDp: Dp = Dp.Unspecified,
+    maxWidth: Dp = Dp.Unspecified,
     content: @Composable () -> Unit,
 ) {
     BoxWithConstraints(
@@ -24,7 +24,7 @@ fun MetroResponsiveContent(
         contentAlignment = Alignment.TopCenter,
     ) {
         val dimens = LocalMetroDimens.current
-        val widthLimit = if (maxWidthDp != Dp.Unspecified) maxWidthDp
+        val widthLimit = if (maxWidth != Dp.Unspecified) maxWidth
         else if (maxWidth < dimens.wideBreakpoint) dimens.contentMaxWidth else Dp.Unspecified
         val body = if (widthLimit == Dp.Unspecified) Modifier.fillMaxSize().padding(horizontal = dimens.spaceXLarge)
             else Modifier.widthIn(max = widthLimit).fillMaxSize()

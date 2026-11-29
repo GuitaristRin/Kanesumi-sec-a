@@ -55,20 +55,20 @@ data class MetroSidebarItem(
  * 不代管 —— 调用方按需在 modifier 上套 padding。
  *
  * @param width 整栏宽度，默认 240dp（Apple Music iPad 侧栏量级）。
- * @param rowHeight 单项固定高度，指示条按此值做等距滑动。
+ * @param itemHeight 单项固定高度，指示条按此值做等距滑动。
  */
 @Composable
 fun MetroSidebar(
     items: List<MetroSidebarItem>,
     selectedIndex: Int,
-    onSelected: (Int) -> Unit,
+    onSelect: (Int) -> Unit,
     modifier: Modifier = Modifier,
     width: Dp = 240.dp,
-    backgroundColor: Color = LocalMetroColors.current.surface,
-    activeColor: Color = LocalMetroColors.current.onSurface,
-    inactiveColor: Color = LocalMetroColors.current.onSurfaceVariant,
+    containerColor: Color = LocalMetroColors.current.surface,
+    selectedColor: Color = LocalMetroColors.current.onSurface,
+    unselectedColor: Color = LocalMetroColors.current.onSurfaceVariant,
     indicatorColor: Color = LocalMetroColors.current.primary,
-    rowHeight: Dp = LocalMetroDimens.current.controlHeight,
+    itemHeight: Dp = LocalMetroDimens.current.controlHeight,
     header: (@Composable ColumnScope.() -> Unit)? = null,
     footer: (@Composable ColumnScope.() -> Unit)? = null,
 ) {
@@ -81,13 +81,13 @@ fun MetroSidebar(
         )
     }
 
-    val rowHeightPx = with(LocalDensity.current) { rowHeight.toPx() }
+    val itemHeightPx = with(LocalDensity.current) { itemHeight.toPx() }
 
     Column(
         modifier = modifier
             .width(width)
             .fillMaxHeight()
-            .background(backgroundColor),
+            .background(containerColor),
     ) {
         header?.invoke(this)
 
@@ -100,16 +100,16 @@ fun MetroSidebar(
                 items.forEachIndexed { index, item ->
                     MetroSidebarRow(
                         item = item,
-                        height = rowHeight,
-                        activeColor = activeColor,
-                        inactiveColor = inactiveColor,
+                        height = itemHeight,
+                        selectedColor = selectedColor,
+                        unselectedColor = unselectedColor,
                         // 每个项的 active alpha = 1 - |indicator - index|，clamp [0,1]。
                         // 指示条停在 index 时该项 alpha=1，滑动途中相邻两项各 0.5。
                         activeAlpha = {
                             (1f - abs(indicatorProgress.value - index.toFloat()))
                                 .coerceIn(0f, 1f)
                         },
-                        onClick = { onSelected(index) },
+                        onClick = { onSelect(index) },
                     )
                 }
             }
@@ -119,9 +119,9 @@ fun MetroSidebar(
                 modifier = Modifier
                     .align(Alignment.TopStart)
                     .width(3.dp)
-                    .height(rowHeight)
+                    .height(itemHeight)
                     .graphicsLayer {
-                        translationY = indicatorProgress.value * rowHeightPx
+                        translationY = indicatorProgress.value * itemHeightPx
                     }
                     .background(indicatorColor),
             )
@@ -135,8 +135,8 @@ fun MetroSidebar(
 private fun MetroSidebarRow(
     item: MetroSidebarItem,
     height: Dp,
-    activeColor: Color,
-    inactiveColor: Color,
+    selectedColor: Color,
+    unselectedColor: Color,
     activeAlpha: () -> Float,
     onClick: () -> Unit,
 ) {
@@ -156,14 +156,14 @@ private fun MetroSidebarRow(
             MetroIcon(
                 imageVector = item.icon,
                 contentDescription = null,
-                tint = inactiveColor,
-                sizeDp = iconSize,
+                tint = unselectedColor,
+                size = iconSize,
             )
             MetroIcon(
                 imageVector = item.icon,
                 contentDescription = null,
-                tint = activeColor,
-                sizeDp = iconSize,
+                tint = selectedColor,
+                size = iconSize,
                 modifier = Modifier.graphicsLayer { alpha = activeAlpha() },
             )
         }
@@ -171,14 +171,14 @@ private fun MetroSidebarRow(
         Box {
             MetroText(
                 text = item.label,
-                color = inactiveColor,
+                color = unselectedColor,
                 style = labelStyle,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
             MetroText(
                 text = item.label,
-                color = activeColor,
+                color = selectedColor,
                 style = labelStyle,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,

@@ -66,14 +66,14 @@ fun MetroSwitch(
     checked: Boolean,
     onCheckedChange: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
-    accentColor: Color = LocalMetroColors.current.primary,
+    checkedColor: Color = LocalMetroColors.current.primary,
     // Off 轨道留空，保留与深浅主题对应的强轮廓。
-    trackOffColor: Color = Color.Transparent,
-    borderOffColor: Color = LocalMetroColors.current.onSurfaceVariant,
+    uncheckedTrackColor: Color = Color.Transparent,
+    uncheckedBorderColor: Color = LocalMetroColors.current.onSurfaceVariant,
 ) {
     // 空轨道使用正文前景，强调轨道独立取可读前景，避免主题改档后 Off thumb 消失。
     val offThumbColor = LocalMetroColors.current.onSurface
-    val onThumbColor = metroContentColorFor(accentColor)
+    val onThumbColor = metroContentColorFor(checkedColor)
     val progress = remember { Animatable(if (checked) 1f else 0f) }
     var isDragging by remember { mutableStateOf(false) }
     val animScope = rememberCoroutineScope()
@@ -147,13 +147,13 @@ fun MetroSwitch(
             .drawBehind {
                 val p = progress.value
                 // 参 Lumia Off：中空轨道；主题前景分档，视觉帧只在 draw 中叠 alpha。
-                drawRect(trackOffColor)
+                drawRect(uncheckedTrackColor)
                 val strokeWidth = 2.dp.toPx()
-                drawRect(color = borderOffColor,
+                drawRect(color = uncheckedBorderColor,
                     topLeft = Offset(strokeWidth / 2f, strokeWidth / 2f),
                     size = Size(size.width - strokeWidth, size.height - strokeWidth),
                     style = Stroke(width = strokeWidth))
-                drawRect(accentColor.copy(alpha = accentColor.alpha * p))
+                drawRect(checkedColor.copy(alpha = checkedColor.alpha * p))
                 val padPx = 3.dp.toPx()
                 val thumbW = 22.dp.toPx()
                 val travel = size.width - padPx * 2f - thumbW

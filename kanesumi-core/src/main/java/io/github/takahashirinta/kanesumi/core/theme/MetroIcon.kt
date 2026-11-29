@@ -27,7 +27,7 @@ fun MetroIcon(
     contentDescription: String?,
     modifier: Modifier = Modifier,
     tint: Color = LocalMetroColors.current.onSurface,
-    sizeDp: Dp = LocalMetroDimens.current.iconSize,
+    size: Dp = LocalMetroDimens.current.iconSize,
 ) {
     val painter = rememberVectorPainter(imageVector)
     val semanticsModifier = if (contentDescription != null) {
@@ -38,9 +38,9 @@ fun MetroIcon(
     } else Modifier
     Box(
         modifier = modifier
-            .size(sizeDp)
-            // paint 默认 contentScale=Inside 只缩不放,sizeDp > 24dp 时图标不会变大
-            // —— 显式 Fit 让 vector 按 Box 尺寸缩放,sizeDp 才是图标真正可视尺寸。
+            .size(size)
+            // paint 默认 contentScale=Inside 只缩不放,size > 24dp 时图标不会变大
+            // —— 显式 Fit 让 vector 按 Box 尺寸缩放,size 才是图标真正可视尺寸。
             .paint(
                 painter = painter,
                 contentScale = ContentScale.Fit,

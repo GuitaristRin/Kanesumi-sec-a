@@ -47,10 +47,10 @@ fun MetroBottomStackScope(content: @Composable () -> Unit) {
 }
 
 @Composable
-fun rememberBottomStackReservation(key: Any, heightDp: Dp) {
+fun rememberBottomStackReservation(key: Any, height: Dp) {
     val stack = LocalMetroBottomStack.current
-    DisposableEffect(stack, key, heightDp) {
-        stack.register(key, heightDp)
+    DisposableEffect(stack, key, height) {
+        stack.register(key, height)
         onDispose { stack.unregister(key) }
     }
 }

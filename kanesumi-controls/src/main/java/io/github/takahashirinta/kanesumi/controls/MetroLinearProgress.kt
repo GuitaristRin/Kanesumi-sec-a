@@ -42,9 +42,9 @@ import io.github.takahashirinta.kanesumi.core.theme.LocalMetroDimens
 fun MetroLinearProgress(
     progress: Float,
     modifier: Modifier = Modifier,
-    progressColor: Color = LocalMetroColors.current.primary,
+    color: Color = LocalMetroColors.current.primary,
     trackColor: Color = LocalMetroColors.current.surfaceVariant,
-    heightDp: Dp = LocalMetroDimens.current.progressStroke,
+    height: Dp = LocalMetroDimens.current.progressStroke,
 ) {
     val target = progress.coerceIn(0f, 1f)
     val animated = remember { Animatable(target) }
@@ -54,11 +54,11 @@ fun MetroLinearProgress(
     Spacer(
         modifier = modifier
             .fillMaxWidth()
-            .height(heightDp)
+            .height(height)
             .semantics { progressBarRangeInfo = ProgressBarRangeInfo(target, 0f..1f) }
             .drawBehind {
                 drawRect(trackColor)
-                drawRect(progressColor, size = Size(size.width * animated.value, size.height))
+                drawRect(color, size = Size(size.width * animated.value, size.height))
             },
     )
 }
@@ -74,9 +74,9 @@ fun MetroLinearProgress(
 @Composable
 fun MetroLinearProgressIndeterminate(
     modifier: Modifier = Modifier,
-    progressColor: Color = LocalMetroColors.current.primary,
+    color: Color = LocalMetroColors.current.primary,
     trackColor: Color = LocalMetroColors.current.surfaceVariant,
-    heightDp: Dp = LocalMetroDimens.current.progressStroke,
+    height: Dp = LocalMetroDimens.current.progressStroke,
 ) {
     val transition = rememberInfiniteTransition(label = "metroLinearProgress")
     val slide = transition.animateFloat(
@@ -91,13 +91,13 @@ fun MetroLinearProgressIndeterminate(
     Spacer(
         modifier = modifier
             .fillMaxWidth()
-            .height(heightDp)
+            .height(height)
             .semantics { progressBarRangeInfo = ProgressBarRangeInfo.Indeterminate }
             .drawBehind {
                 drawRect(trackColor)
                 val barWidth = size.width * 0.25f
                 drawRect(
-                    color = progressColor,
+                    color = color,
                     topLeft = Offset((size.width - barWidth) * slide.value, 0f),
                     size = Size(barWidth, size.height),
                 )

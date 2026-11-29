@@ -63,7 +63,7 @@ fun MetroDropdownMenu(
     onDismissRequest: () -> Unit,
     modifier: Modifier = Modifier,
     containerColor: Color = LocalMetroColors.current.surfaceVariant,
-    maxWidthDp: Dp = 220.dp,
+    maxWidth: Dp = 220.dp,
     alignment: Alignment = Alignment.BottomStart,
     content: @Composable ColumnScope.() -> Unit,
 ) {
@@ -85,7 +85,7 @@ fun MetroDropdownMenu(
     ) {
         Column(
             modifier = modifier
-                .widthIn(max = maxWidthDp)
+                .widthIn(max = maxWidth)
                 .graphicsLayer {
                     alpha = appearProgress.value
                     scaleY = 0.92f + 0.08f * appearProgress.value
@@ -111,7 +111,7 @@ fun MetroDropdownMenuItem(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
-    textColor: Color = LocalMetroColors.current.onSurface,
+    contentColor: Color = LocalMetroColors.current.onSurface,
     leading: @Composable (() -> Unit)? = null,
     trailing: @Composable (() -> Unit)? = null,
     contentPadding: PaddingValues = PaddingValues(
@@ -133,7 +133,7 @@ fun MetroDropdownMenuItem(
         Column(Modifier.weight(1f)) {
             MetroText(
                 text = text,
-                color = if (enabled) textColor else textColor.copy(alpha = textColor.alpha * MetroDisabledAlpha),
+                color = if (enabled) contentColor else contentColor.copy(alpha = contentColor.alpha * MetroDisabledAlpha),
                 style = LocalMetroTypography.current.body,
             )
         }

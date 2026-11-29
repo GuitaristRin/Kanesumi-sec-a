@@ -32,8 +32,8 @@ import io.github.takahashirinta.kanesumi.core.theme.LocalMetroDimens
 fun MetroProgressIndicator(
     modifier: Modifier = Modifier,
     color: Color = LocalMetroColors.current.primary,
-    sizeDp: Dp = LocalMetroDimens.current.progressSize,
-    strokeDp: Dp = LocalMetroDimens.current.progressStroke,
+    size: Dp = LocalMetroDimens.current.progressSize,
+    strokeWidth: Dp = LocalMetroDimens.current.progressStroke,
 ) {
     val transition = rememberInfiniteTransition(label = "metroProgress")
     val rotation = transition.animateFloat(
@@ -47,7 +47,7 @@ fun MetroProgressIndicator(
     )
     Canvas(
         modifier = modifier
-            .size(sizeDp)
+            .size(size)
             .graphicsLayer { rotationZ = rotation.value },
     ) {
         drawArc(
@@ -55,7 +55,7 @@ fun MetroProgressIndicator(
             startAngle = -90f,
             sweepAngle = 270f,
             useCenter = false,
-            style = Stroke(width = strokeDp.toPx(), cap = StrokeCap.Round),
+            style = Stroke(width = strokeWidth.toPx(), cap = StrokeCap.Round),
         )
     }
 }

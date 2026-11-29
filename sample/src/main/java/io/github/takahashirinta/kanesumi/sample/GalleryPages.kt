@@ -252,7 +252,7 @@ private fun PalettePreview(label: String, content: @Composable () -> Unit) {
 @Composable
 private fun PalettePanel() {
     val colors = LocalMetroColors.current
-    MetroSurface(color = colors.surface) {
+    MetroSurface(containerColor = colors.surface) {
         Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             MetroText(stringResource(R.string.art_quiet), style = LocalMetroTypography.current.title)
             MetroText(

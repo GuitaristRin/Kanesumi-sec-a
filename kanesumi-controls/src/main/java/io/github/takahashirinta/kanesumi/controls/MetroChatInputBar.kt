@@ -49,7 +49,7 @@ fun MetroChatInputBar(
 ) {
     val colors = LocalMetroColors.current
     val dimens = LocalMetroDimens.current
-    rememberBottomStackReservation(key = reservationKey, heightDp = measuredHeightDp)
+    rememberBottomStackReservation(key = reservationKey, height = measuredHeightDp)
 
     Row(
         modifier = modifier
@@ -79,7 +79,7 @@ fun MetroChatInputBar(
                     imageVector = sendIcon,
                     contentDescription = sendContentDescription,
                     tint = if (active) colors.primary else colors.onSurfaceVariant,
-                    sizeDp = dimens.iconSizeSmall,
+                    size = dimens.iconSizeSmall,
                 )
             }
         } else {

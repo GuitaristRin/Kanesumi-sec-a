@@ -55,7 +55,7 @@ fun MetroBottomSheet(
     dragHandle: @Composable () -> Unit,
     modifier: Modifier = Modifier,
     scrimAlpha: Float = 0.6f,
-    sheetColor: Color = LocalMetroColors.current.surface,
+    containerColor: Color = LocalMetroColors.current.surface,
     dismissThreshold: Float = 0.6f,
     applyNavigationBarsPadding: Boolean = false,
     content: @Composable ColumnScope.() -> Unit,
@@ -79,7 +79,7 @@ fun MetroBottomSheet(
         .fillMaxWidth()
         .onSizeChanged { sheetHeightPx = it.height.toFloat() }
         .graphicsLayer { translationY = size.height * (1f - progress.value) }
-        .background(sheetColor)
+        .background(containerColor)
         .then(if (applyNavigationBarsPadding) Modifier.metroNavigationBarsPadding() else Modifier)
 
     Box(modifier = modifier.fillMaxSize()) {

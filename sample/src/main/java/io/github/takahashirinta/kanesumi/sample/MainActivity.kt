@@ -164,7 +164,7 @@ private fun SampleRoot(dark: Boolean, onToggleTheme: () -> Unit) {
                 if (miniBarVisible) OverlayBar(stringResource(R.string.mini_player), colors.surface)
                 if (!wide) MetroBottomNav(items, selectedTab, select,
                     labelMode = if (focusDemoOpen) focusLabelMode else MetroBottomNavLabelMode.Always,
-                    heightDp = if (focusDemoOpen) focusNavHeight else 56.dp)
+                    height = if (focusDemoOpen) focusNavHeight else 56.dp)
             }
         }) {
             val insets = rememberMetroInsets()
@@ -179,7 +179,7 @@ private fun SampleRoot(dark: Boolean, onToggleTheme: () -> Unit) {
                 )
                 Box(Modifier.weight(1f)) {
                     if (lyricsOpen) LyricsDemo(onBack = { lyricsOpen = false })
-                    else if (openedDetail != null) MetroResponsiveContent(maxWidthDp = if (wide) 640.dp else Dp.Unspecified) {
+                    else if (openedDetail != null) MetroResponsiveContent(maxWidth = if (wide) 640.dp else Dp.Unspecified) {
                         DetailDemo(openedDetail!!, onBack = { openedDetail = null })
                     }
                     else if (focusDemoOpen) MetroResponsiveContent(Modifier.metroStatusBarsPadding()) {
@@ -187,7 +187,7 @@ private fun SampleRoot(dark: Boolean, onToggleTheme: () -> Unit) {
                             { focusLabelMode = it }, { focusNavHeight = it }, { focusDemoOpen = false })
                     }
                     else MetroResponsiveContent(modifier = Modifier.metroStatusBarsPadding(),
-                        maxWidthDp = if (wide && (selectedTab == 1 || selectedTab == 3)) 640.dp else Dp.Unspecified) {
+                        maxWidth = if (wide && (selectedTab == 1 || selectedTab == 3)) 640.dp else Dp.Unspecified) {
                         val header: @Composable () -> Unit = {
                             MetroAppBar(applyStatusBarsPadding = false,
                                 title = if (selectedTab == 0) stringResource(R.string.gallery_title)
@@ -337,7 +337,7 @@ private fun SheetAction(
             .padding(horizontal = 16.dp, vertical = 16.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        MetroIcon(imageVector = icon, contentDescription = null, tint = tint, sizeDp = 24.dp)
+        MetroIcon(imageVector = icon, contentDescription = null, tint = tint, size = 24.dp)
         Spacer(Modifier.width(16.dp))
         MetroText(text = label, color = LocalMetroColors.current.onSurface, style = typography.body)
     }
@@ -359,7 +359,7 @@ internal fun OverflowMenuButton() {
                 imageVector = Icons.Filled.MoreVert,
                 contentDescription = stringResource(R.string.more_actions),
                 tint = colors.onSurface,
-                sizeDp = 22.dp,
+                size = 22.dp,
             )
         }
         MetroDropdownMenu(
@@ -369,13 +369,13 @@ internal fun OverflowMenuButton() {
             MetroDropdownMenuItem(
                 text = stringResource(R.string.play_next),
                 onClick = { expanded = false },
-                leading = { MetroIcon(Icons.Filled.PlayArrow, null, tint = colors.primary, sizeDp = 20.dp) },
+                leading = { MetroIcon(Icons.Filled.PlayArrow, null, tint = colors.primary, size = 20.dp) },
             )
             MetroDivider()
             MetroDropdownMenuItem(
                 text = stringResource(R.string.add_library),
                 onClick = { expanded = false },
-                leading = { MetroIcon(Icons.Filled.Star, null, tint = colors.onSurface, sizeDp = 20.dp) },
+                leading = { MetroIcon(Icons.Filled.Star, null, tint = colors.onSurface, size = 20.dp) },
             )
             MetroDivider()
             MetroDropdownMenuItem(
@@ -407,7 +407,7 @@ private fun DialogRow(
             imageVector = icon,
             contentDescription = null,
             tint = iconTint,
-            sizeDp = 26.dp,
+            size = 26.dp,
         )
         Spacer(Modifier.width(16.dp))
         Column {
@@ -493,7 +493,7 @@ private fun LyricsDemo(onBack: () -> Unit) {
                     imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                     contentDescription = stringResource(R.string.back),
                     tint = colors.onSurface,
-                    sizeDp = 22.dp,
+                    size = 22.dp,
                 )
             }
             MetroText(
@@ -550,7 +550,7 @@ private fun DebugPanel(insets: MetroInsets) {
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 16.dp),
-        color = colors.surfaceVariant,
+        containerColor = colors.surfaceVariant,
     ) {
         Column(
             modifier = Modifier.padding(12.dp),

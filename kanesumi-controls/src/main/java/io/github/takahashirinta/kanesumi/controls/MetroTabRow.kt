@@ -53,20 +53,20 @@ data class MetroTabItem(
 @Composable
 fun MetroTabRow(
     items: List<MetroTabItem>,
-    selectedTabIndex: Int,
-    onTabSelected: (Int) -> Unit,
+    selectedIndex: Int,
+    onSelect: (Int) -> Unit,
     modifier: Modifier = Modifier,
-    activeColor: Color = LocalMetroColors.current.primary,
-    inactiveColor: Color = LocalMetroColors.current.onSurfaceVariant,
+    selectedColor: Color = LocalMetroColors.current.primary,
+    unselectedColor: Color = LocalMetroColors.current.onSurfaceVariant,
     indicatorColor: Color = LocalMetroColors.current.primary,
-    heightDp: Dp = LocalMetroDimens.current.controlHeight,
+    height: Dp = LocalMetroDimens.current.controlHeight,
     textStyle: TextStyle = LocalMetroTypography.current.body,
-    activeTextStyle: TextStyle = textStyle.copy(fontWeight = FontWeight.Medium),
+    selectedTextStyle: TextStyle = textStyle.copy(fontWeight = FontWeight.Medium),
 ) {
-    val indicatorProgress = remember { Animatable(selectedTabIndex.toFloat()) }
-    LaunchedEffect(selectedTabIndex) {
+    val indicatorProgress = remember { Animatable(selectedIndex.toFloat()) }
+    LaunchedEffect(selectedIndex) {
         indicatorProgress.animateTo(
-            targetValue = selectedTabIndex.toFloat(),
+            targetValue = selectedIndex.toFloat(),
             animationSpec = tween(durationMillis = 200, easing = MetroCubic),
         )
     }
@@ -74,7 +74,7 @@ fun MetroTabRow(
     BoxWithConstraints(
         modifier = modifier
             .fillMaxWidth()
-            .height(heightDp),
+            .height(height),
     ) {
         val density = LocalDensity.current
         val itemCount = items.size.coerceAtLeast(1)
@@ -84,12 +84,12 @@ fun MetroTabRow(
             items.forEachIndexed { index, item ->
                 MetroTabRowTab(
                     title = item.title,
-                    isSelected = index == selectedTabIndex,
-                    activeColor = activeColor,
-                    inactiveColor = inactiveColor,
+                    isSelected = index == selectedIndex,
+                    selectedColor = selectedColor,
+                    unselectedColor = unselectedColor,
                     textStyle = textStyle,
-                    activeTextStyle = activeTextStyle,
-                    onClick = { onTabSelected(index) },
+                    selectedTextStyle = selectedTextStyle,
+                    onClick = { onSelect(index) },
                 )
             }
         }
@@ -111,10 +111,10 @@ fun MetroTabRow(
 private fun RowScope.MetroTabRowTab(
     title: String,
     isSelected: Boolean,
-    activeColor: Color,
-    inactiveColor: Color,
+    selectedColor: Color,
+    unselectedColor: Color,
     textStyle: TextStyle,
-    activeTextStyle: TextStyle,
+    selectedTextStyle: TextStyle,
     onClick: () -> Unit,
 ) {
     val selectionProgress = remember { Animatable(if (isSelected) 1f else 0f) }
@@ -137,11 +137,11 @@ private fun RowScope.MetroTabRowTab(
         // 数值对齐 NcrustTabRow / UWP Pivot 手感,不做参数化(没有真实用例驱动)。
         Spacer(Modifier.height(14.dp))
         Box(contentAlignment = Alignment.Center) {
-            MetroText(text = title, color = inactiveColor, style = textStyle)
+            MetroText(text = title, color = unselectedColor, style = textStyle)
             MetroText(
                 text = title,
-                color = activeColor,
-                style = activeTextStyle,
+                color = selectedColor,
+                style = selectedTextStyle,
                 modifier = Modifier.graphicsLayer { alpha = selectionProgress.value },
             )
         }

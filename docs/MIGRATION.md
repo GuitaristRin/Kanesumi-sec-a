@@ -23,3 +23,39 @@
 未改名的样式也变了：`title` 22 Light → 24 Regular，`subtitle` 20 → 20，`body` 15 → 16，
 `caption` 13 → 14，`label` 11 → 13，`pageHeading` 行高 42 → 44。
 `MetroTypography(...)` 的构造参数顺序随之改变，位置参数调用需改成具名参数。
+
+## 参数命名
+
+1.0 的命名约定，新组件同样遵守：
+
+- **尺寸不带单位后缀**：`size` / `width` / `height` / `maxWidth` / `strokeWidth`，类型已经是 `Dp`。
+- **组件自己的底色叫 `containerColor`**，前景叫 `contentColor`。
+- **选中态**：`selectedIndex` + `onSelect(index)`；颜色 `selectedColor` / `unselectedColor`。
+- **关闭**：调用方决定是否移除的叫 `onDismissRequest`（Dialog / DropdownMenu / SelectorFlyout）；
+  组件先播完退场动画再通知的叫 `onDismiss`（BottomSheet / Drawer）——两者时序不同，故意不统一。
+- 位置参数只用于前两三个必填参数，其余一律具名；`MetroButton.kind` 移到 `modifier` 之后。
+
+| 组件 | 旧参数 | 新参数 |
+|---|---|---|
+| `MetroIcon` | `sizeDp` | `size` |
+| `MetroIconButton` | `touchTargetDp` | `size` |
+| `MetroSurface` | `color` | `containerColor` |
+| `MetroDialog` | `widthDp` | `width` |
+| `MetroDropdownMenu` | `maxWidthDp` | `maxWidth` |
+| `MetroDropdownMenuItem` | `textColor` | `contentColor` |
+| `MetroSelectorFlyout` | `itemHeightDp` / `maxWidthDp` / `maxHeightDp` / `activeColor` | `itemHeight` / `maxWidth` / `maxHeight` / `selectedColor` |
+| `MetroSwitch` | `accentColor` / `trackOffColor` / `borderOffColor` | `checkedColor` / `uncheckedTrackColor` / `uncheckedBorderColor` |
+| `MetroTabRow` | `selectedTabIndex` / `onTabSelected` / `activeColor` / `inactiveColor` / `heightDp` / `activeTextStyle` | `selectedIndex` / `onSelect` / `selectedColor` / `unselectedColor` / `height` / `selectedTextStyle` |
+| `MetroLinearProgress`（含 Indeterminate） | `progressColor` / `heightDp` | `color` / `height` |
+| `MetroProgressIndicator` | `sizeDp` / `strokeDp` | `size` / `strokeWidth` |
+| `MetroResponsiveContent` | `maxWidthDp` | `maxWidth` |
+| `MetroBottomSheet` | `sheetColor` | `containerColor` |
+| `MetroDrawer` | `drawerColor` / `drawerWidth` | `containerColor` / `width` |
+| `MetroShell` | `background` | `containerColor` |
+| `MetroAppBar` | `color` | `containerColor` |
+| `MetroTopScrim` | `scrimHeightDp` / `iconSizeDp` | `scrimHeight` / `iconSize` |
+| `MetroBottomNav` | `onSelected` / `activeColor` / `inactiveColor` / `heightDp` | `onSelect` / `selectedColor` / `unselectedColor` / `height` |
+| `MetroSidebar` | `onSelected` / `backgroundColor` / `activeColor` / `inactiveColor` / `rowHeight` | `onSelect` / `containerColor` / `selectedColor` / `unselectedColor` / `itemHeight` |
+| `rememberBottomStackReservation` | `heightDp` | `height` |
+
+只用位置参数传前几个必填参数的调用（如 `MetroTabRow(items, tab, { tab = it })`）不受影响。
