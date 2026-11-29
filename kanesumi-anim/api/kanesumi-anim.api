@@ -1,0 +1,196 @@
+public final class io/github/takahashirinta/kanesumi/anim/sokuou/EasingMode : java/lang/Enum {
+	public static final field EaseIn Lio/github/takahashirinta/kanesumi/anim/sokuou/EasingMode;
+	public static final field EaseInOut Lio/github/takahashirinta/kanesumi/anim/sokuou/EasingMode;
+	public static final field EaseOut Lio/github/takahashirinta/kanesumi/anim/sokuou/EasingMode;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/takahashirinta/kanesumi/anim/sokuou/EasingMode;
+	public static fun values ()[Lio/github/takahashirinta/kanesumi/anim/sokuou/EasingMode;
+}
+
+public final class io/github/takahashirinta/kanesumi/anim/sokuou/MetroFlingBehavior : androidx/compose/foundation/gestures/FlingBehavior {
+	public static final field $stable I
+	public fun <init> ()V
+	public fun <init> (FFFIFIILandroidx/compose/animation/core/Easing;)V
+	public synthetic fun <init> (FFFIFIILandroidx/compose/animation/core/Easing;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun performFling (Landroidx/compose/foundation/gestures/ScrollScope;FLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class io/github/takahashirinta/kanesumi/anim/sokuou/MetroScrollKt {
+	public static final fun getLocalMetroFling ()Landroidx/compose/runtime/ProvidableCompositionLocal;
+	public static final fun metroViewConfiguration (Landroidx/compose/ui/platform/ViewConfiguration;)Landroidx/compose/ui/platform/ViewConfiguration;
+	public static final fun rememberMetroFlingBehavior (Landroidx/compose/runtime/Composer;I)Landroidx/compose/foundation/gestures/FlingBehavior;
+}
+
+public final class io/github/takahashirinta/kanesumi/anim/sokuou/SokuouKt {
+	public static final fun mapRange (FFF)F
+	public static final fun mapRangeClamped (FFF)F
+	public static final fun sokuouSpring (FF)Landroidx/compose/animation/core/SpringSpec;
+}
+
+public final class io/github/takahashirinta/kanesumi/anim/sokuou/SokuouPresets {
+	public static final field $stable I
+	public static final field INSTANCE Lio/github/takahashirinta/kanesumi/anim/sokuou/SokuouPresets;
+	public final fun getColorTransition ()Landroidx/compose/animation/core/AnimationSpec;
+	public final fun getCoverFade ()Landroidx/compose/animation/core/AnimationSpec;
+	public final fun getDialogEnter ()Landroidx/compose/animation/core/AnimationSpec;
+	public final fun getLinear ()Landroidx/compose/animation/core/AnimationSpec;
+	public final fun getPageTransition ()Landroidx/compose/animation/core/AnimationSpec;
+	public final fun getQuickInteraction ()Landroidx/compose/animation/core/AnimationSpec;
+	public final fun getQuickSwitch ()Landroidx/compose/animation/core/AnimationSpec;
+	public final fun getSheetAppear ()Landroidx/compose/animation/core/AnimationSpec;
+	public final fun getSheetDismiss ()Landroidx/compose/animation/core/AnimationSpec;
+	public final fun getSlowReveal ()Landroidx/compose/animation/core/AnimationSpec;
+	public final fun getStandardInteraction ()Landroidx/compose/animation/core/AnimationSpec;
+	public final fun getToggleFlip ()Landroidx/compose/animation/core/AnimationSpec;
+}
+
+public final class io/github/takahashirinta/kanesumi/anim/sokuou/SokuouTweens {
+	public static final field $stable I
+	public static final field INSTANCE Lio/github/takahashirinta/kanesumi/anim/sokuou/SokuouTweens;
+	public final fun getColorTransition ()Landroidx/compose/animation/core/TweenSpec;
+	public final fun getContentEnter ()Landroidx/compose/animation/core/TweenSpec;
+	public final fun getCoverFade ()Landroidx/compose/animation/core/TweenSpec;
+	public final fun getIndicatorSlide ()Landroidx/compose/animation/core/TweenSpec;
+	public final fun getLinear ()Landroidx/compose/animation/core/TweenSpec;
+	public final fun getQuickSwitch ()Landroidx/compose/animation/core/TweenSpec;
+	public final fun getSelectionFade ()Landroidx/compose/animation/core/TweenSpec;
+	public final fun getSheetAppear ()Landroidx/compose/animation/core/TweenSpec;
+	public final fun getSheetDismiss ()Landroidx/compose/animation/core/TweenSpec;
+	public final fun getToggleFlip ()Landroidx/compose/animation/core/TweenSpec;
+}
+
+public abstract class io/github/takahashirinta/kanesumi/anim/sokuou/UwpEasing {
+	public static final field $stable I
+}
+
+public final class io/github/takahashirinta/kanesumi/anim/sokuou/UwpEasing$Back : io/github/takahashirinta/kanesumi/anim/sokuou/UwpEasing {
+	public static final field $stable I
+	public fun <init> ()V
+	public fun <init> (F)V
+	public synthetic fun <init> (FILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()F
+	public final fun copy (F)Lio/github/takahashirinta/kanesumi/anim/sokuou/UwpEasing$Back;
+	public static synthetic fun copy$default (Lio/github/takahashirinta/kanesumi/anim/sokuou/UwpEasing$Back;FILjava/lang/Object;)Lio/github/takahashirinta/kanesumi/anim/sokuou/UwpEasing$Back;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAmplitude ()F
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/takahashirinta/kanesumi/anim/sokuou/UwpEasing$Bounce : io/github/takahashirinta/kanesumi/anim/sokuou/UwpEasing {
+	public static final field $stable I
+	public fun <init> ()V
+	public fun <init> (IF)V
+	public synthetic fun <init> (IFILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()I
+	public final fun component2 ()F
+	public final fun copy (IF)Lio/github/takahashirinta/kanesumi/anim/sokuou/UwpEasing$Bounce;
+	public static synthetic fun copy$default (Lio/github/takahashirinta/kanesumi/anim/sokuou/UwpEasing$Bounce;IFILjava/lang/Object;)Lio/github/takahashirinta/kanesumi/anim/sokuou/UwpEasing$Bounce;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBounces ()I
+	public final fun getBounciness ()F
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/takahashirinta/kanesumi/anim/sokuou/UwpEasing$Circle : io/github/takahashirinta/kanesumi/anim/sokuou/UwpEasing {
+	public static final field $stable I
+	public static final field INSTANCE Lio/github/takahashirinta/kanesumi/anim/sokuou/UwpEasing$Circle;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/takahashirinta/kanesumi/anim/sokuou/UwpEasing$Cubic : io/github/takahashirinta/kanesumi/anim/sokuou/UwpEasing {
+	public static final field $stable I
+	public static final field INSTANCE Lio/github/takahashirinta/kanesumi/anim/sokuou/UwpEasing$Cubic;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/takahashirinta/kanesumi/anim/sokuou/UwpEasing$Elastic : io/github/takahashirinta/kanesumi/anim/sokuou/UwpEasing {
+	public static final field $stable I
+	public fun <init> ()V
+	public fun <init> (IF)V
+	public synthetic fun <init> (IFILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()I
+	public final fun component2 ()F
+	public final fun copy (IF)Lio/github/takahashirinta/kanesumi/anim/sokuou/UwpEasing$Elastic;
+	public static synthetic fun copy$default (Lio/github/takahashirinta/kanesumi/anim/sokuou/UwpEasing$Elastic;IFILjava/lang/Object;)Lio/github/takahashirinta/kanesumi/anim/sokuou/UwpEasing$Elastic;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getOscillations ()I
+	public final fun getSpringiness ()F
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/takahashirinta/kanesumi/anim/sokuou/UwpEasing$Exponential : io/github/takahashirinta/kanesumi/anim/sokuou/UwpEasing {
+	public static final field $stable I
+	public fun <init> (F)V
+	public final fun component1 ()F
+	public final fun copy (F)Lio/github/takahashirinta/kanesumi/anim/sokuou/UwpEasing$Exponential;
+	public static synthetic fun copy$default (Lio/github/takahashirinta/kanesumi/anim/sokuou/UwpEasing$Exponential;FILjava/lang/Object;)Lio/github/takahashirinta/kanesumi/anim/sokuou/UwpEasing$Exponential;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getExponent ()F
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/takahashirinta/kanesumi/anim/sokuou/UwpEasing$Power : io/github/takahashirinta/kanesumi/anim/sokuou/UwpEasing {
+	public static final field $stable I
+	public fun <init> (F)V
+	public final fun component1 ()F
+	public final fun copy (F)Lio/github/takahashirinta/kanesumi/anim/sokuou/UwpEasing$Power;
+	public static synthetic fun copy$default (Lio/github/takahashirinta/kanesumi/anim/sokuou/UwpEasing$Power;FILjava/lang/Object;)Lio/github/takahashirinta/kanesumi/anim/sokuou/UwpEasing$Power;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getExponent ()F
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/takahashirinta/kanesumi/anim/sokuou/UwpEasing$Quadratic : io/github/takahashirinta/kanesumi/anim/sokuou/UwpEasing {
+	public static final field $stable I
+	public static final field INSTANCE Lio/github/takahashirinta/kanesumi/anim/sokuou/UwpEasing$Quadratic;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/takahashirinta/kanesumi/anim/sokuou/UwpEasing$Quartic : io/github/takahashirinta/kanesumi/anim/sokuou/UwpEasing {
+	public static final field $stable I
+	public static final field INSTANCE Lio/github/takahashirinta/kanesumi/anim/sokuou/UwpEasing$Quartic;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/takahashirinta/kanesumi/anim/sokuou/UwpEasing$Quintic : io/github/takahashirinta/kanesumi/anim/sokuou/UwpEasing {
+	public static final field $stable I
+	public static final field INSTANCE Lio/github/takahashirinta/kanesumi/anim/sokuou/UwpEasing$Quintic;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/takahashirinta/kanesumi/anim/sokuou/UwpEasing$Sine : io/github/takahashirinta/kanesumi/anim/sokuou/UwpEasing {
+	public static final field $stable I
+	public static final field INSTANCE Lio/github/takahashirinta/kanesumi/anim/sokuou/UwpEasing$Sine;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/takahashirinta/kanesumi/anim/sokuou/UwpEasingKt {
+	public static final fun getMetroBackOut ()Landroidx/compose/animation/core/Easing;
+	public static final fun getMetroBounceOut ()Landroidx/compose/animation/core/Easing;
+	public static final fun getMetroCubic ()Landroidx/compose/animation/core/Easing;
+	public static final fun getMetroDefault ()Landroidx/compose/animation/core/Easing;
+	public static final fun getMetroElasticOut ()Landroidx/compose/animation/core/Easing;
+	public static final fun getMetroQuartic ()Landroidx/compose/animation/core/Easing;
+	public static final fun getMetroQuintic ()Landroidx/compose/animation/core/Easing;
+	public static final fun getMetroSine ()Landroidx/compose/animation/core/Easing;
+	public static final fun uwpEasing (Lio/github/takahashirinta/kanesumi/anim/sokuou/UwpEasing;Lio/github/takahashirinta/kanesumi/anim/sokuou/EasingMode;)Landroidx/compose/animation/core/Easing;
+	public static synthetic fun uwpEasing$default (Lio/github/takahashirinta/kanesumi/anim/sokuou/UwpEasing;Lio/github/takahashirinta/kanesumi/anim/sokuou/EasingMode;ILjava/lang/Object;)Landroidx/compose/animation/core/Easing;
+}
+
