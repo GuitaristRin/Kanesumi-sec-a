@@ -24,8 +24,10 @@ fun MetroResponsiveContent(
         contentAlignment = Alignment.TopCenter,
     ) {
         val dimens = LocalMetroDimens.current
+        // 参数 maxWidth 会遮蔽 BoxWithConstraintsScope.maxWidth，可用宽度必须显式取 this 的。
+        val available = this.maxWidth
         val widthLimit = if (maxWidth != Dp.Unspecified) maxWidth
-        else if (maxWidth < dimens.wideBreakpoint) dimens.contentMaxWidth else Dp.Unspecified
+        else if (available < dimens.wideBreakpoint) dimens.contentMaxWidth else Dp.Unspecified
         val body = if (widthLimit == Dp.Unspecified) Modifier.fillMaxSize().padding(horizontal = dimens.spaceXLarge)
             else Modifier.widthIn(max = widthLimit).fillMaxSize()
         Box(modifier = body) {
