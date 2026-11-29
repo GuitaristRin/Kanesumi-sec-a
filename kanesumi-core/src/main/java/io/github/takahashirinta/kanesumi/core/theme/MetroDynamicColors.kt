@@ -96,6 +96,9 @@ private fun Color.retinted(hue: Lch, chroma: Float): Color =
  * 裁剪后明度会变、色相会偏；用往返比较判出越界，再降色度重试。
  */
 private fun lchInGamut(tone: Float, chroma: Float, hue: Float): Color {
+    // 端点不带色：Lab→sRGB 在 L* 0 附近裁剪后往返误差仍小于阈值，纯黑会被染成 #030009
+    // （XQ-ES72 实测），丢掉 Lumia 方案的 OLED 纯黑。
+    if (tone <= 1f || tone >= 99f) return lch(tone, 0f, hue)
     var c = chroma
     while (c > 0f) {
         val out = lch(tone, c, hue)
