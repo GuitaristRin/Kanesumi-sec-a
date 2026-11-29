@@ -34,9 +34,9 @@ internal fun GalleryOverview(header: @Composable () -> Unit, onDetail: (Int) -> 
                         Column(Modifier.weight(1f).clickable { onDetail(index) }) {
                             GalleryArtwork(index, Modifier.fillMaxWidth().aspectRatio(1f))
                             Column(Modifier.padding(start = 16.dp, top = 10.dp, bottom = 8.dp)) {
-                                MetroText(artTitle(index), style = LocalMetroTypography.current.bodyLarge)
+                                MetroText(artTitle(index))
                                 MetroText(stringResource(R.string.art_caption),
-                                    style = LocalMetroTypography.current.bodySmall,
+                                    style = LocalMetroTypography.current.caption,
                                     color = LocalMetroColors.current.onSurfaceVariant,
                                     maxLines = 1, overflow = TextOverflow.Ellipsis)
                             }
@@ -64,8 +64,6 @@ private fun LazyListScope.galleryRows(onDetail: (Int) -> Unit) {
             title = if (index == 2) stringResource(R.string.long_title) else artTitle(index),
             subtitle = stringResource(R.string.list_metadata),
             leading = { GalleryArtwork(index, Modifier.size(72.dp)) },
-            titleStyle = LocalMetroTypography.current.bodyLarge,
-            subtitleStyle = LocalMetroTypography.current.bodySmall,
             onClick = { onDetail(index) },
         )
     }

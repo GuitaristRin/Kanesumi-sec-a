@@ -27,10 +27,10 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import io.github.takahashirinta.kanesumi.anim.sokuou.MetroCubic
 import io.github.takahashirinta.kanesumi.core.theme.LocalMetroColors
 import io.github.takahashirinta.kanesumi.core.theme.LocalMetroDimens
+import io.github.takahashirinta.kanesumi.core.theme.LocalMetroTypography
 import io.github.takahashirinta.kanesumi.core.theme.MetroText
 
 @Immutable
@@ -45,7 +45,7 @@ data class MetroTabItem(
  * (MetroCubic 200ms),不闪切 -- 这是 UWP Pivot 的签名动作,NcrustTabRow
  * 用"每 tab 一条 + 硬切"顶替,呆板感来源之一。库版改成全局单条滑动。
  *
- * 文字颜色:选中态 primary Medium 14sp,未选中 onSurfaceVariant Regular 14sp,
+ * 文字取主题 body:选中态 primary Medium,未选中 onSurfaceVariant Regular,
  * 两层堆叠 + graphicsLayer alpha 插值 (MetroCubic 180ms),零重组。
  *
  * 高度默认 48dp(与 M3 Tab 一致,不破坏现有布局)。无 ripple、无下划线背板。
@@ -60,7 +60,7 @@ fun MetroTabRow(
     inactiveColor: Color = LocalMetroColors.current.onSurfaceVariant,
     indicatorColor: Color = LocalMetroColors.current.primary,
     heightDp: Dp = LocalMetroDimens.current.controlHeight,
-    textStyle: TextStyle = TextStyle(fontSize = 14.sp, fontWeight = FontWeight.Normal),
+    textStyle: TextStyle = LocalMetroTypography.current.body,
     activeTextStyle: TextStyle = textStyle.copy(fontWeight = FontWeight.Medium),
 ) {
     val indicatorProgress = remember { Animatable(selectedTabIndex.toFloat()) }
