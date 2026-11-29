@@ -22,8 +22,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import io.github.takahashirinta.kanesumi.anim.sokuou.MetroCubic
@@ -129,19 +135,27 @@ private fun RowScope.MetroTabRowTab(
         modifier = Modifier
             .weight(1f)
             .fillMaxSize()
-            .clickable(onClick = onClick),
+            .clickable(role = Role.Tab, onClick = onClick)
+            .semantics {
+                contentDescription = title
+                selected = isSelected
+            },
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Top,
     ) {
         // 2dp 跳过指示条自身厚度 + 12dp 呼吸 —— 否则文字紧贴指示条下沿,视觉挤。
         // 数值对齐 NcrustTabRow / UWP Pivot 手感,不做参数化(没有真实用例驱动)。
         Spacer(Modifier.height(14.dp))
-        Box(contentAlignment = Alignment.Center) {
-            MetroText(text = title, color = unselectedColor, style = textStyle)
+        // 两层文字只为叠层 alpha 换色，读屏只该念一次：名称由上面的 contentDescription 给。
+        Box(contentAlignment = Alignment.Center, modifier = Modifier.clearAndSetSemantics { }) {
+            MetroText(text = title, color = unselectedColor, style = textStyle,
+                maxLines = 1, overflow = TextOverflow.Ellipsis)
             MetroText(
                 text = title,
                 color = selectedColor,
                 style = selectedTextStyle,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.graphicsLayer { alpha = selectionProgress.value },
             )
         }

@@ -23,7 +23,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
@@ -99,6 +102,7 @@ fun MetroSidebar(
                 items.forEachIndexed { index, item ->
                     MetroSidebarRow(
                         item = item,
+                        selected = index == selectedIndex,
                         height = itemHeight,
                         selectedColor = selectedColor,
                         unselectedColor = unselectedColor,
@@ -133,6 +137,7 @@ fun MetroSidebar(
 @Composable
 private fun MetroSidebarRow(
     item: MetroSidebarItem,
+    selected: Boolean,
     height: Dp,
     selectedColor: Color,
     unselectedColor: Color,
@@ -146,8 +151,11 @@ private fun MetroSidebarRow(
         modifier = Modifier
             .fillMaxWidth()
             .height(height)
-            .clickable(onClick = onClick)  // uses LocalIndication → MetroIndication
-            .semantics { contentDescription = item.label }
+            .clickable(role = Role.Tab, onClick = onClick)  // uses LocalIndication → MetroIndication
+            .semantics {
+                contentDescription = item.label
+                this.selected = selected
+            }
             .padding(start = 18.dp, end = LocalMetroDimens.current.spaceMedium),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -167,7 +175,8 @@ private fun MetroSidebarRow(
             )
         }
         Spacer(Modifier.width(14.dp))
-        Box {
+        // 两层文字只为叠层 alpha 换色；名称已在行上，读屏不再重复。
+        Box(Modifier.clearAndSetSemantics { }) {
             MetroText(
                 text = item.label,
                 color = unselectedColor,

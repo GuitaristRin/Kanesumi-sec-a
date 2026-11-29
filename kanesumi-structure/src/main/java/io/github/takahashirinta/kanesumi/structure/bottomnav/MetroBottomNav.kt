@@ -37,6 +37,7 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.LayoutDirection
@@ -244,11 +245,15 @@ private fun RowScope.MetroBottomNavTab(
                         text = item.label,
                         color = unselectedColor,
                         style = labelStyle,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
                     )
                     MetroText(
                         text = item.label,
                         color = selectedColor,
                         style = labelStyle,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.graphicsLayer { alpha = activeAlpha() },
                     )
                 }
