@@ -95,9 +95,8 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        // 试验期诊断：启动即把两个极性的档位实值打进 logcat（tag MetroDynamic），
-        // 供 docs/research/2026-11-28-material-you-mapping.md 的 tone 模型核对。
-        Log.d("MetroDynamic", dynamicShadeDump(this))
+        // 动态色真机验收：启动即把映射输入与输出打进 logcat（tag MetroDynamic）。
+        Log.d("MetroDynamic", dynamicColorDump(this))
         setContent {
             var dark by rememberSaveable { mutableStateOf(false) }
             MetroTheme(colors = if (dark) MetroColors.dark() else MetroColors.light()) {

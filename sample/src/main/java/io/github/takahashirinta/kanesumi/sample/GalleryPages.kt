@@ -7,7 +7,9 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.runtime.*
 import android.content.Context
-import android.content.res.Configuration
+import android.os.Build
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -269,40 +271,20 @@ private fun PalettePanel() {
     }
 }
 
-/** 诊断用：system_* 档位在两个极性 config 下的实值排一行（logcat tag MetroDynamic）。 */
-internal fun dynamicShadeDump(context: Context): String {
-    fun shadeHex(dark: Boolean, id: Int): String = runCatching {
-        val config = Configuration(context.resources.configuration)
-        config.uiMode = (config.uiMode and Configuration.UI_MODE_NIGHT_MASK.inv()) or
-            (if (dark) Configuration.UI_MODE_NIGHT_YES else Configuration.UI_MODE_NIGHT_NO)
-        val themed = context.createConfigurationContext(config)
-        String.format("#%06X", 0xFFFFFF and themed.resources.getColor(id, themed.theme))
-    }.getOrDefault("?")
-
-    val ids = listOf(
-        "primary" to android.R.color.system_primary_light,
-        "background" to android.R.color.system_background_light,
-        "surface" to android.R.color.system_surface_light,
-        "surfaceVariant" to android.R.color.system_surface_variant_light,
-        "onSurfaceVariant" to android.R.color.system_on_surface_variant_light,
-        "outlineVariant" to android.R.color.system_outline_variant_light,
-        "accent1_600" to android.R.color.system_accent1_600,
-        "accent1_200" to android.R.color.system_accent1_200,
-        "neutral1_10" to android.R.color.system_neutral1_10,
-        "neutral2_600" to android.R.color.system_neutral2_600,
-    )
-    // 34+ 的 _dark 后缀资源与 31-33 的 shade 阶梯各读一遍：前者应当随极性翻转，
-    // 后者两个极性必须完全相同（config 无关的固定阶梯）。
-    val darkIds = listOf(
-        "primary" to android.R.color.system_primary_dark,
-        "background" to android.R.color.system_background_dark,
-        "surface" to android.R.color.system_surface_dark,
-        "surfaceVariant" to android.R.color.system_surface_variant_dark,
-        "onSurfaceVariant" to android.R.color.system_on_surface_variant_dark,
-        "outlineVariant" to android.R.color.system_outline_variant_dark,
-    )
-    return (listOf("light:") + ids.map { "${it.first}=${shadeHex(false, it.second)}" } +
-        listOf("dark:") + darkIds.map { "${it.first}=${shadeHex(true, it.second)}" } +
-        listOf("shades:") + ids.drop(6).map { "${it.first}=${shadeHex(false, it.second)}" })
-        .joinToString(" ")
+/**
+ * 诊断用：映射输入（accent1_500 / neutral1_500）与两种极性的输出排一行（logcat tag MetroDynamic），
+ * 真机验收时与 docs/research/2026-11-28-material-you-mapping.md 的对比度表核对。
+ */
+internal fun dynamicColorDump(context: Context): String {
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return "unavailable sdk=${Build.VERSION.SDK_INT}"
+    fun hex(c: Color) = String.format("#%06X", 0xFFFFFF and c.toArgb())
+    fun palette(dark: Boolean): String {
+        val c = MetroColors.system(context, dark) ?: return "null"
+        return listOf("background" to c.background, "surface" to c.surface, "controlFill" to c.controlFill,
+            "primary" to c.primary, "onSurface" to c.onSurface, "onSurfaceVariant" to c.onSurfaceVariant)
+            .joinToString(" ") { "${it.first}=${hex(it.second)}" }
+    }
+    val input = listOf(android.R.color.system_accent1_500, android.R.color.system_neutral1_500)
+        .joinToString(" ") { hex(Color(context.resources.getColor(it, context.theme))) }
+    return "input=$input light: ${palette(false)} dark: ${palette(true)}"
 }
