@@ -11,6 +11,13 @@ import kotlin.math.roundToInt
 
 val DefaultMetroAccent = Color(0xFF2D6FE0)
 
+/** 禁用态前景的不透明度。0.38 只有 2.2:1，读不出字；0.5 浅色 3.1:1、深色 4.4:1，仍明显弱于可用态。 */
+const val MetroDisabledAlpha = 0.5f
+
+/**
+ * 对比度纪律（[light] / [dark] 的取值依据，WCAG 相对亮度）：
+ * 正文 ≥ 15:1，次级文字对背景 ≥ 7:1、对控件底 ≥ 4.5:1，强调色作文字 ≥ 4.5:1。
+ */
 @Immutable
 data class MetroColors(
     val background: Color = Color(0xFF000000),
@@ -21,7 +28,7 @@ data class MetroColors(
     val onPrimary: Color = metroContentColorFor(primary),
     val onBackground: Color = Color.White,
     val onSurface: Color = Color.White,
-    val onSurfaceVariant: Color = Color(0xFF9AA0A6),
+    val onSurfaceVariant: Color = Color(0xFFB3B3B3),
     val pressTint: Color = Color(0x22FFFFFF),
     // 追加而不插入参数；Ncrust 的显式配色仍以其 surfaceVariant 作为控件底。
     val controlFill: Color = surfaceVariant,
@@ -138,7 +145,7 @@ data class MetroColors(
             )
         }
 
-        /** 参主仓 colors.rs；尚未验收的浅色候选值不提前移植。 */
+        /** 浅色方案（默认）。中性色参主仓 colors.rs；次级文字与控件底按对比度纪律加深 / 减淡。 */
         fun light(accent: Color = DefaultMetroAccent): MetroColors = MetroColors(
             background = Color(0xFFFAFAFA),
             surface = Color.White,
@@ -147,9 +154,11 @@ data class MetroColors(
             primary = accent,
             onBackground = Color(0xFF1A1A1A),
             onSurface = Color(0xFF1A1A1A),
-            onSurfaceVariant = Color(0xFF5A5F66),
+            // #5A5F66 只有 6.2:1，压到 7:1 以上；层级仍由 L* 36 对正文 L* 10 拉开。
+            onSurfaceVariant = Color(0xFF50555C),
             pressTint = Color(0x22000000),
-            controlFill = Color.Black.copy(alpha = 0.2f),
+            // 黑 20% 叠在白上是 #C8C8C8：按钮成片发灰，占位字只剩 3.9:1。
+            controlFill = Color(0xFFE0E0E0),
         )
     }
 }

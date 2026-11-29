@@ -19,6 +19,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.Dp
 import io.github.takahashirinta.kanesumi.core.theme.LocalMetroColors
+import io.github.takahashirinta.kanesumi.core.theme.MetroDisabledAlpha
 import io.github.takahashirinta.kanesumi.core.theme.LocalMetroDimens
 import io.github.takahashirinta.kanesumi.core.theme.LocalMetroTypography
 import io.github.takahashirinta.kanesumi.core.theme.MetroIcon
@@ -52,7 +53,7 @@ fun MetroButton(
         MetroButtonKind.Text -> Color.Transparent
     }
     val foreground = if (contentColor != Color.Unspecified) contentColor else colors.contentColorFor(effectiveContainer)
-    val effectiveContent = if (enabled) foreground else foreground.copy(alpha = foreground.alpha * 0.38f)
+    val effectiveContent = if (enabled) foreground else foreground.copy(alpha = foreground.alpha * MetroDisabledAlpha)
 
     Row(
         modifier = modifier

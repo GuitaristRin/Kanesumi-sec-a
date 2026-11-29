@@ -28,6 +28,7 @@ import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupProperties
 import io.github.takahashirinta.kanesumi.anim.sokuou.MetroCubic
 import io.github.takahashirinta.kanesumi.core.theme.LocalMetroColors
+import io.github.takahashirinta.kanesumi.core.theme.MetroDisabledAlpha
 import io.github.takahashirinta.kanesumi.core.theme.LocalMetroDimens
 import io.github.takahashirinta.kanesumi.core.theme.LocalMetroTypography
 import io.github.takahashirinta.kanesumi.core.theme.MetroText
@@ -132,7 +133,7 @@ fun MetroDropdownMenuItem(
         Column(Modifier.weight(1f)) {
             MetroText(
                 text = text,
-                color = if (enabled) textColor else textColor.copy(alpha = 0.4f),
+                color = if (enabled) textColor else textColor.copy(alpha = textColor.alpha * MetroDisabledAlpha),
                 style = LocalMetroTypography.current.body,
             )
         }
