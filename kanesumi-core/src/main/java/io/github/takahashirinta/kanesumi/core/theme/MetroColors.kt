@@ -32,6 +32,11 @@ data class MetroColors(
     val pressTint: Color = Color(0x22FFFFFF),
     // 追加而不插入参数；Ncrust 的显式配色仍以其 surfaceVariant 作为控件底。
     val controlFill: Color = surfaceVariant,
+    // 语义状态色（正典 §Ⅲ.3）：取 WinUI SystemFillColor Critical / Success / Caution，
+    // 按背景明暗选档，自定义配色不传也拿到可读的一组。
+    val error: Color = if (background.luminance() > 0.5f) Color(0xFFC42B1C) else Color(0xFFFF99A4),
+    val success: Color = if (background.luminance() > 0.5f) Color(0xFF0F7B0F) else Color(0xFF6CCB5F),
+    val warning: Color = if (background.luminance() > 0.5f) Color(0xFF9D5D00) else Color(0xFFFCE100),
 ) {
     val isLight: Boolean get() = background.luminance() > 0.5f
 
