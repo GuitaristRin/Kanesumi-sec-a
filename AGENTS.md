@@ -13,10 +13,14 @@ Kanesumi(矩隅)—— Kanesumi Design Android UI 库,以直角丈量边缘。�
 ./gradlew :sample:assembleDebug        # 演示 app → sample/build/outputs/apk/debug/
 ./gradlew :kanesumi-core:assemble      # 单个模块 AAR
 ./gradlew assemble                     # 全量构建
+./gradlew apiCheck                     # 公开 API 与 api/*.api 快照比对（check 也会跑）
+./gradlew apiDump                      # 有意改公开 API 时重生成快照，随改动一起提交
 ```
 
 - **没有测试套件**:任何模块都没有 `test`/`androidTest` 源目录,`./gradlew test` 跑不了东西。
-  不要发明 lint/test 命令;CI 尚未定型(无 `.github/`)。
+  不要发明 lint/test 命令;CI 尚未定型(无 `.github/`)。唯一的自动守门是 `apiCheck`。
+- **1.0 定型**:参数命名约定与 0.x → 1.0 对照表在 `docs/MIGRATION.md`,新组件照此命名;
+  能弃用过渡的成员用 `@Deprecated(ReplaceWith)`,保留到 1.0 正式版再删。
 - **Gradle 守护进程跑在 JDK 21**(`gradle/gradle-daemon-jvm.properties`);Kotlin `jvmTarget=11`。
   本地 `java -version` 与编译目标不一致是正常的。
 - 工具链:`gradle-9.3.1` wrapper、AGP 8.5.0、Kotlin 1.9.24、Compose BOM 2024.12.01、
@@ -83,7 +87,7 @@ Body 写 *why*,关键设计决策必须记录原因,让一年后读 git log 不�
   Kanesumi Design 无弹簧/回弹/ripple/elevation 联动,受控减速(MetroCubic 等);颜色插值用
   "叠层 alpha"(如 `MetroBottomNav` 双 Icon 叠 Alpha),不用颜色动画。
 - **贴边走层0**:`MetroShell` 把 bottomBar 作为悬浮 overlay 画在 content 之上;底部元件
-  通过 `rememberBottomStackReservation(key, heightDp)` 登记进 `MetroBottomStack`,内容侧
+  通过 `rememberBottomStackReservation(key, height)` 登记进 `MetroBottomStack`,内容侧
   `bottomOverlayPadding()` 一句自适应留白。在 `MetroShell` 之外调用这些 helper 会按设计崩溃。
   安全区一律读 `MetroInsets`(`rememberMetroInsets()`),不用裸 `WindowInsets.*`;新 inset API
   必须收敛进 core/insets。
@@ -99,7 +103,7 @@ Body 写 *why*,关键设计决策必须记录原因,让一年后读 git log 不�
   追加在旧参数之后。自定义焦点目标与 indication 必须共享 InteractionSource;
   TextField 已显式连接。pointerInput-only 的 Switch / 歌词行不会自动变成可获焦控件。
 - **小屏底栏**:`MetroBottomNav.labelMode` 默认 `MetroBottomNavLabelMode.Always`(旧行为),
-  另有 SelectedOnly / Never;Never + `heightDp=48.dp` 只布局居中的 22dp 图标。
+  另有 SelectedOnly / Never;Never + `height = 48.dp` 只布局居中的 22dp 图标。
   SelectedOnly 标签用 QuickSwitch 叠 alpha,动画 / 测量 state 只在 graphicsLayer 读。
   现有指示条 / 颜色动画不变。sample「工具」→「焦点 / 小屏」可切模式 / 56、48dp 高度;
   完整焦点覆盖表与 API 默认值见 README「键盘焦点与小屏底栏」。

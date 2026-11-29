@@ -11,12 +11,22 @@ Lumia 原图仅用于对比度、层次和留白参考，胶囊、圆形不移�
   `#171717`、次级表面 `#333333`、正文白。显式构造参数继续优先。
 - `MetroColors.light(accent)` / `dark(accent)` 提供完整方案；浅色中性色按主仓已落地值，
   不采用临时登记中尚未验收的 WinUI 候选值。
+- **对比度纪律**（2026-11-29）：正文 ≥ 15:1；次级文字对背景 ≥ 7:1、对控件底 ≥ 4.5:1；
+  强调色作文字对背景与表面 ≥ 4.5:1；禁用前景 `MetroDisabledAlpha = 0.5`。
+  据此偏离主仓的三处：浅色次级文字 `#50555C`（原 `#5A5F66` 6.2:1）、浅色控件底改纯色
+  `#E0E0E0`（原黑 20% 叠加，占位字 3.9:1）、暗色次级文字 `#B3B3B3`（原 `#9AA0A6`）。
+- 语义状态色 `error` / `success` / `warning` 取 WinUI Critical / Success / Caution，
+  按背景明暗选档，不随强调色变。
+- `MetroColors.system` 跟随壁纸：只取色相，每个槽位的明度沿用 light / dark；
+  强调色色度 ≥ 48、明度自中间调向两端搜索到满足上面的对比度为止；无彩壁纸退回出厂强调色。
 - 强调色基色默认 `#2D6FE0`；暗色主色取 HSV Light1（V×1.17，越界时
   S×(2−V′)），模型与主仓一致，不声称复刻闭源 Windows 色相调整。
 - 强调填充上的前景比较黑白相对亮度对比度，选择较高者；普通控件填充独立于表面色。
 - 现有颜色构造参数顺序保持，新增字段追加；未指定的控件填充从现有 surfaceVariant 派生，
   让 Ncrust 的显式调色板继续生效。
-- 标题 Light、正文 Regular；补 header/subheader/subtitle/base 语义阶梯，已有参数顺序保持。
+- 字号只有一套语义阶梯：header 46 / pageHeading 34（Light）、title 24 / subtitle 20 /
+  body 16 / bodyStrong 16 SemiBold / caption 14 / label 13（Regular），最小 13sp。
+  24sp 以下不用 Light——中文 Light 在手机上笔画发虚。M3 尺度轴与 base / subheader 为弃用别名。
   不新增字体依赖，字体回退由 Android 完成。
 
 ## 按钮与列表

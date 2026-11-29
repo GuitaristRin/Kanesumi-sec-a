@@ -15,7 +15,7 @@
 「jar 无 night config → 运行时反转」推测深色，被真机 dump 否掉；期间的
 「uiMode 钉死」补丁方向也错了——资源根本不随 config 变，钉了也没用。
 
-## 最终机制
+## 11-28 机制（已被 11-29 整改取代，保留作证据链）
 
 | API | 路径 |
 |---|---|
@@ -35,7 +35,7 @@ neutral2_800=#312F38——阶梯 tone 模型逐档吻合。
 ## 与 m3 的刻意分歧（Kanesumi 设计语言）
 
 1. onPrimary 用 `metroContentColorFor` 按亮度选黑白，不用 m3 的固定配对。
-2. pressTint / controlFill 沿用 `light()/dark()` 极性模板——交互语言不随壁纸变。
+2. pressTint 沿用 `light()/dark()` 极性模板——交互语言不随壁纸变（11-29 起 controlFill 与其他中性层一样只换色相）。
 
 未消费槽位：accent2/accent3（M3 secondary/tertiary，MetroColors 无对应角色）、
 error、surfaceContainer 系列（Kanesumi 无 tonal elevation 概念）。
@@ -57,15 +57,31 @@ primary tone 40）对比度低于 Kanesumi 手调板，观感发闷发灰。
   MetroTypography 尺度轴一起盘点，记在 PezMax-One `android/AGENTS.md` 已知缺口 10。
 - Kanesumi HEAD `204baa7` 未升 PezMax pin（观感定稿后一次性升级 + Ncrust 回归）。
 
+## 整改落地（2026-11-29）
+
+负责人确认整改方向后实施（Kanesumi `refactor(core): 动态色改为 Kanesumi 明度加壁纸色相`）：
+
+- **只取色相**：输入统一读 `system_accent1_500` 与 `system_neutral1_500`（API 31 起存在、与配置无关），
+  34+ 成对资源与 31-33 阶梯补档两套路径一并删除。
+- **明度沿用工厂板**：每个中性槽位保留 `light()` / `dark()` 的 CIE L*，表面色度 ≤ 6、文字 ≤ 2——
+  对比度随工厂板一起受控，不再出现 tone 30/80 的中间调。
+- **强调色**：取 accent1 色相，色度提到 ≥ 48（TonalSpot 的柔和色是发闷的另一半原因），
+  从 L* 50（浅）/ 60（深）向两端找第一个对背景与表面都 ≥ 4.5:1 的明度；色度 < 10 视为无彩壁纸，退回出厂强调色。
+- 独立复核（工作台证据目录 `kanesumi-sec-a-1.0-20261129/verify_palette.py`，不调用被测代码）：
+  XQ-ES72 紫调与红 / 绿 / 黄 / 青 / 灰五组色相 × 深浅，正文 ≥ 16.6:1、次级 ≥ 7.2:1、强调 ≥ 4.5:1，全部通过。
+- sample 启动打印 `MetroDynamic`：映射输入与两种极性的输出实值，真机验收用。
+
+**未验收**：本机模拟器缺 Hypervisor 无法启动，真机未接；观感是否合格仍待负责人真机判定。
+
 ## 已知未决
 
-1. 映射观感负责人已判不合格（见上节），整改方案待定稿。
-2. 31-33 路径的补档数学未经真机验证（当前只有 API 36 设备）。
+1. 整改后的观感未经真机验收（见上节）。
+2. 31-33 设备上 shade 500 的取值未经真机验证（当前只有 API 36 设备）。
 3. `accent2/3` 是否升为正式角色，等有真实用例再议。
 
 ## 实现落点
 
-- `kanesumi-core/theme/MetroColors.kt` 伴生对象：`MetroColors.system(context, dark)`
-  按 API 分流（34+ 成对资源 / 31-33 阶梯补档 / <31 null）。曾以伴生扩展落地，
+- `kanesumi-core/theme/MetroColors.kt` 伴生对象：`MetroColors.system(context, dark)`，
+  实现在同目录 `MetroDynamicColors.kt`（<31 返回 null）。曾以伴生扩展落地，
   消费方只 import 类时扩展不进作用域（PezMax-One 接线实测），归位进伴生对象。
-- sample：启动即打档位 dump（tag `MetroDynamic`）；动态色页对照工厂板与系统板。
+- sample：启动即打映射输入与输出（tag `MetroDynamic`）；动态色页对照工厂板与系统板。

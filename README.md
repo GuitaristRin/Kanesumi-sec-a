@@ -62,35 +62,13 @@ Kanesumi Design 的「改良」在于:不是 Windows 8 磁贴式堆叠,而是**�
 
 ## 现状
 
-v0.1.0-SNAPSHOT —— **组件层第一轮完成 + 首屏 Ncrust 反向迁移落地**。
+v0.x，**1.0 定型中**：计划与 PezMax-One Android 正式版同批发布 1.0。2026-11-29 的定型重构收拢了
+字号阶梯、配色对比度、动态色映射与参数命名，公开 API 由 binary-compatibility-validator 冻结
+（`api/*.api` 快照）。从旧版本升级按 [docs/MIGRATION.md](docs/MIGRATION.md) 替换。
 
-Kanesumi 已被 Ncrust 通过 Gradle 组合构建 (`includeBuild`) 实际消费,SearchScreen
-作为首个迁移屏跑通:M3 `Text` / `Icon` / `DropdownMenu` / `DropdownMenuItem` /
-`NcrustIconButton` / `NcrustProgressIndicator` / `NcrustTabRow` / `TextButton` /
-`LocalTextStyle` 全部换成 Metro* 对应物,包含 MetroTheme 从 NcrustColors 派生的
-主题桥接。基础设施验证通过 —— 后续屏是重复劳动,不是新的架构风险。
-
-组件覆盖范围对齐 Ncrust 的全部 M3 组件依赖与手滚组件:
-`Text`/`Icon` → `MetroText`/`MetroIcon`,`DropdownMenu` → `MetroDropdownMenu`,
-`HorizontalDivider` → `MetroDivider`,`NcrustPivotNav` → `MetroBottomNav`,
-`NcrustTabRow` → `MetroTabRow`,`NcrustIconButton` → `MetroIconButton`,
-`NcrustProgressIndicator` → `MetroProgressIndicator`,`PlayAllDialog` → `MetroDialog`,
-`SongMenuSheet` → `MetroBottomSheet`,`DetailScaffold`/`ResponsiveContent` →
-`MetroDetailScaffold`/`MetroResponsiveContent`。
-
-播放器三层图形架构(PlayerCard 手势联动)不在库内 —— 那是 app 独有形态,不是通用控件。
-
-### v0.1 里 API 打磨点(反向迁移驱动的补丁)
-
-- `MetroText` 补齐 `maxLines / overflow / softWrap / minLines` 参数透传 —— 之前
-  只能靠 BasicText 兜底,阻断了任何需要单行截断的迁移场景。
-- `MetroTypography` 补 lineHeight 到全部样式(消除中文长段落行距过松),并追加
-  M3 命名尺度轴 (`headlineMedium` / `titleLarge` / `titleMedium` / `bodyLarge` /
-  `bodyMedium` / `bodySmall`) 与语义轴 (`pageHeading` / `title` / `body` /
-  `caption` / `label`) 并存 —— M3/Ncrust 代码迁进来可以一比一替换 style 引用。
-- `MetroColors.onSurfaceMuted` → `onSurfaceVariant`,对齐 M3 / 社区通用词汇,
-  减少迁移期 sed 摩擦。
-- `MetroTabRow` 顶部指示条与文字之间从 0dp 改成 12dp 呼吸,对齐 UWP Pivot 手感。
+消费方：Ncrust 与 PezMax-One Android 均经 Gradle 组合构建（`includeBuild`）直接消费源码。
+组件覆盖 Ncrust 的全部 M3 依赖（`Text`/`Icon`/`DropdownMenu`/`TabRow`/`Dialog`/`ModalBottomSheet`…
+各有 `Metro*` 对应物，文件头注明取代谁）。播放器三层图形架构是 app 独有形态，不进库。
 
 ## Ncrust 消费方式(组合构建)
 
@@ -125,41 +103,31 @@ Kanesumi 侧无需 `maven-publish` —— 显式 `dependencySubstitution` 让 Gr
 ## 使用方法
 
 ```kotlin
-MetroTheme {
-    MetroShell(bottomBar = { MetroBottomNav(items = ..., selectedIndex = ..., onSelected = ...) }) {
-        LazyColumn(
-            contentPadding = bottomOverlayPadding(),  // 自动避开底部叠层
-        ) {
-            item { MetroAppBar(title = "Home") }
-            item { MetroButton(text = "Action", onClick = { ... }) }
+MetroTheme(colors = if (dark) MetroColors.dark() else MetroColors.light()) {
+    MetroShell(bottomBar = { MetroBottomNav(items, selectedIndex = tab, onSelect = { tab = it }) }) {
+        LazyColumn(contentPadding = bottomOverlayPadding()) {   // 自动避开底部叠层
+            item { MetroAppBar(title = "资料库") }               // 顶栏 = 列表第一项
+            items(songs) { MetroListRow(title = it.name, subtitle = it.artist, onClick = { … }) }
+            item { MetroButton("全部播放", onClick = { … }, kind = MetroButtonKind.Accent) }
         }
     }
 }
 ```
 
-- 所有 `.clickable {}` 默认走 MetroIndication 直角闪切(由 MetroTheme 注入 LocalIndication),无需显式传 indication
-- 结构元件(Nav / mini bar)通过 `rememberBottomStackReservation` 自动登记进底部叠层栈,内容侧 `bottomOverlayPadding()` 一句避开
-- 动画一律用 `:kanesumi-anim` 的 Sokuou 预设,不散写 `tween(300, CubicBezierEasing(...))`
+零配置即 Kanesumi Design，只在偏离默认时才传参：
 
-### 默认视觉与迁移
+- **主题**：`MetroTheme()` 默认浅色 + 暮蓝 `#2D6FE0`；`MetroColors.light(accent)` / `dark(accent)` 换强调色；
+  `MetroColors.system(context, dark)` 跟随壁纸（Android 12+，低版本返回 null，回落由宿主定）。
+  语义状态色 `error` / `success` / `warning` 不随强调色变。系统栏明暗由宿主接线，见 sample `MainActivity`。
+- **字号**：只用语义样式——`header` / `pageHeading` / `title` / `subtitle` / `body` / `bodyStrong` /
+  `caption` / `label`，正文 16sp、最小 13sp，数值表在 `MetroTypography` 的 KDoc。
+- **按钮**：默认 Standard（中性底）；一屏的关键动作用 `kind = Accent`，次要文字动作用 `Text`。
+- **贴边**：`MetroListRow` 左边距 0，leading 贴屏边；`MetroResponsiveContent` 手机限宽 360dp，宽屏铺开留 24dp。
+- **动画**：一律取 `SokuouTweens` / `SokuouPresets` 的命名曲线，不散写 `tween(…)`。
+- 所有 `.clickable {}` 由 `MetroTheme` 注入的 `MetroIndication` 得到直角闪切与键盘焦点框，不必传 indication。
 
-`MetroTheme()` 默认浅色 + 暮蓝。暗色用 `MetroTheme(colors = MetroColors.dark())`，
-采用主仓 Lumia 方案的黑 / `#171717` / `#333333` 中性层与白色正文；自定义基色可传给
-`MetroColors.light(accent)` / `dark(accent)`。Android 宿主负责让系统栏图标明暗跟随所选主题，
-sample 的 `MainActivity` 给出接线示例。
-
-`MetroColors()` 保持暗色构造语义，旧参数顺序不变；新增 `controlFill` 默认取已有
-`surfaceVariant`。Ncrust 的显式调色板继续覆盖默认方案。标题字重按主仓 §112 改为 Light，
-正文保持 Regular；新增 `header/subheader/subtitle/base` 语义阶梯。
-
-`MetroButton` 默认改为中性 Standard，关键动作传 `kind = MetroButtonKind.Accent`，
-文字动作可选 `Text`。显式颜色优先；未指定前景时按容器角色或黑白对比度解析。
-旧调用若依赖“每个按钮都是强调按钮”，需补 `kind = Accent`。按钮至少 48dp 高、单行省略；
-列表主副文字也默认单行省略，多行内容可传 `titleMaxLines/subtitleMaxLines`。
-
-`MetroResponsiveContent()` 手机仍限宽 360dp，宽屏默认铺开并留 24dp。显式
-`maxWidthDp` 在所有宽度都生效。sample 的概览 / 控件 / 版式 / 工具入口可切深浅主题，
-宽屏换侧栏；诊断信息收在工具页。完整契约见 [默认视觉与主题契约](docs/COMPONENT_SPEC.md)。
+参数命名约定（尺寸无单位后缀、底色 `containerColor`、选中态 `selectedIndex` / `onSelect`）见
+[docs/MIGRATION.md](docs/MIGRATION.md)；完整视觉契约见 [docs/COMPONENT_SPEC.md](docs/COMPONENT_SPEC.md)。
 
 ### 键盘焦点与小屏底栏
 
@@ -181,14 +149,14 @@ focusProperties 覆盖;即使实际有焦点,`InputMode.Touch` 也显式屏蔽�
 `SelectedOnly` 用 `SokuouTweens.QuickSwitch` 淡入 / 淡出标签,图标随之回到 / 离开垂直中心;
 颜色仍用原双 Icon / Text 叠层 alpha,顶部指示条仍为原 200ms MetroCubic。
 隐藏标签不重复进入语义树,tab 始终保留 label 名称、Tab role 和 selected 状态。
-左右键移焦(含 RTL),确认键才选择。`heightDp` 仍默认 56dp;小屏可用:
+左右键移焦(含 RTL),确认键才选择。`height` 默认 56dp;小屏可用:
 
 ```kotlin
 MetroBottomNav(
     items = items,
     selectedIndex = selectedIndex,
-    onSelected = onSelected,
-    heightDp = 48.dp,
+    onSelect = onSelect,
+    height = 48.dp,
     labelMode = MetroBottomNavLabelMode.Never,
 )
 ```

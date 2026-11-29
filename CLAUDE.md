@@ -37,6 +37,11 @@ Toolchain: AGP 8.5.0, Kotlin 1.9.24, Compose BOM 2024.12.01, Compose compiler 1.
 There is no test suite yet — no `test` / `androidTest` sources exist. Don't invent a lint or
 test command; the CI shape is not yet fixed.
 
+The one automated gate is binary-compatibility-validator: `./gradlew apiCheck` (also part of
+`check`) compares public signatures against the committed `api/*.api` snapshots. When a public
+API change is intended, run `./gradlew apiDump` and commit the snapshot with the change.
+Naming conventions and the 0.x → 1.0 rename table live in `docs/MIGRATION.md`.
+
 ## Module layout & dependency direction
 
 ```
@@ -76,7 +81,7 @@ Do not scatter `tween(300, CubicBezierEasing(0.2f, 0f, 0f, 1f))` across call sit
 preset if a new one is genuinely needed.
 
 **4. Bottom overlay coordination via `MetroBottomStack`.** Anything that sits at the bottom of
-the screen (bottom nav, mini player, etc.) must call `rememberBottomStackReservation(key, heightDp)`
+the screen (bottom nav, mini player, etc.) must call `rememberBottomStackReservation(key, height)`
 so its height enters the shared stack. Scrollable content pads itself with `bottomOverlayPadding()`
 (or `Modifier.metroBottomOverlayPadding()`) to avoid being covered. `MetroShell` installs the
 `MetroBottomStackScope` — code outside a `MetroShell` that calls these helpers will crash by design.
@@ -90,7 +95,7 @@ Keyboard focus adds an inward 2dp primary-color ring, read only in draw and expl
 indication; MetroTextField does this explicitly. Pointer-only Switch / lyric lines are not focus
 targets. See README's focus coverage table before claiming every control is keyboard-accessible.
 `MetroBottomNav.labelMode` defaults to `Always`; `SelectedOnly` fades labels with QuickSwitch,
-`Never` centers icons without laying out labels (supports `heightDp = 48.dp`). Existing indicator
+`Never` centers icons without laying out labels (supports `height = 48.dp`). Existing indicator
 motion remains unchanged. Sample home → 「焦点 / 小屏」 exposes all modes and 56 / 48dp heights.
 
 **6. Insets go through `MetroInsets`, not raw `WindowInsets`.** `rememberMetroInsets()` returns
