@@ -9,12 +9,17 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import io.github.takahashirinta.kanesumi.core.insets.metroNavigationBarsPadding
 import io.github.takahashirinta.kanesumi.core.insets.rememberBottomStackReservation
@@ -31,8 +36,9 @@ import io.github.takahashirinta.kanesumi.core.theme.MetroText
  * MetroButton。图标不内置 -- controls 层零 M3,不依赖 material-icons-core,
  * icon 由调用方从自己的图标资产提供(Ncrust / Sakichan 各自有)。
  *
- * [rememberBottomStackReservation] 登记整条高度,内容侧 bottomOverlayPadding()
- * 自动留白。key 用 [reservationKey] 区分,避免多实例互相覆盖。
+ * [rememberBottomStackReservation] 登记整条实测高度(不含系统导航栏 inset,与 MetroBottomNav
+ * 同口径),多行输入长高时留白跟着变;内容侧 bottomOverlayPadding() 自动留白。此前要调用方
+ * 传估计值 72dp,文字换行后输入栏会盖住列表末行。key 用 [reservationKey] 区分多实例。
  */
 @Composable
 fun MetroChatInputBar(
@@ -46,17 +52,19 @@ fun MetroChatInputBar(
     sendContentDescription: String? = null,
     sendText: String = stringResource(R.string.kanesumi_send),
     reservationKey: Any = "kanesumi.chatInputBar",
-    measuredHeightDp: Dp = 72.dp,
 ) {
     val colors = LocalMetroColors.current
     val dimens = LocalMetroDimens.current
-    rememberBottomStackReservation(key = reservationKey, height = measuredHeightDp)
+    val density = LocalDensity.current
+    var barHeight by remember { mutableStateOf(0.dp) }
+    rememberBottomStackReservation(key = reservationKey, height = barHeight)
 
     Row(
         modifier = modifier
             .fillMaxWidth()
             .background(colors.surface)
             .metroNavigationBarsPadding()
+            .onSizeChanged { barHeight = with(density) { it.height.toDp() } }
             .padding(horizontal = dimens.spaceSmall, vertical = dimens.spaceSmall),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(dimens.spaceMicro),

@@ -57,5 +57,6 @@
 | `MetroBottomNav` | `onSelected` / `activeColor` / `inactiveColor` / `heightDp` | `onSelect` / `selectedColor` / `unselectedColor` / `height` |
 | `MetroSidebar` | `onSelected` / `backgroundColor` / `activeColor` / `inactiveColor` / `rowHeight` | `onSelect` / `containerColor` / `selectedColor` / `unselectedColor` / `itemHeight` |
 | `rememberBottomStackReservation` | `heightDp` | `height` |
+| `MetroChatInputBar` | `measuredHeightDp` | 删除：组件自己实测高度登记 |
 
 只用位置参数传前几个必填参数的调用（如 `MetroTabRow(items, tab, { tab = it })`）不受影响。
