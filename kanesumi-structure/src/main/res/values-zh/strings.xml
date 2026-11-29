@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="kanesumi_back">返回</string>
+    <string name="kanesumi_loading">加载中…</string>
+    <string name="kanesumi_retry">重试</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 库内默认文案：调用方传参即覆盖。前缀 kanesumi_ 避免与宿主资源合并时撞名。 -->
+<resources>
+    <string name="kanesumi_back">Back</string>
+    <string name="kanesumi_loading">Loading…</string>
+    <string name="kanesumi_retry">Retry</string>
+</resources>

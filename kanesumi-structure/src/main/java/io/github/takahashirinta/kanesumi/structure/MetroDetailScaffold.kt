@@ -18,6 +18,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import io.github.takahashirinta.kanesumi.anim.sokuou.SokuouTweens
 import io.github.takahashirinta.kanesumi.anim.sokuou.rememberMetroFlingBehavior
@@ -51,8 +52,8 @@ fun MetroDetailScaffold(
     hasCachedContent: Boolean = false,
     error: String? = null,
     onRetry: (() -> Unit)? = null,
-    retryLabel: String = "Retry",
-    backContentDescription: String = "Back",
+    retryLabel: String = stringResource(R.string.kanesumi_retry),
+    backContentDescription: String = stringResource(R.string.kanesumi_back),
     topScrimExtra: @Composable (() -> Unit)? = null,
     header: @Composable () -> Unit,
     content: LazyListScope.() -> Unit,
@@ -97,7 +98,7 @@ fun MetroDetailScaffold(
 private fun LoadingSlot() {
     Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
         MetroText(
-            text = "Loading…",
+            text = stringResource(R.string.kanesumi_loading),
             color = LocalMetroColors.current.onSurfaceVariant,
             style = LocalMetroTypography.current.body,
         )

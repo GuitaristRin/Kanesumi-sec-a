@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.Dp
@@ -26,7 +27,7 @@ import io.github.takahashirinta.kanesumi.core.theme.MetroText
  * Metro 风底部输入栏。直角、无圆角,挂 MetroBottomStack 自适应键盘/底部导航
  * 高度,读 navigationBars 安全区。取代 M3 的 BottomAppBar + TextField 组合。
  *
- * send 按钮:传入 [sendIcon] 时画图标(MetroIconButton),否则用文字 "发送"
+ * send 按钮:传入 [sendIcon] 时画图标(MetroIconButton),否则用文字 [sendText](默认走库内字符串资源,随系统语言)
  * MetroButton。图标不内置 -- controls 层零 M3,不依赖 material-icons-core,
  * icon 由调用方从自己的图标资产提供(Ncrust / Sakichan 各自有)。
  *
@@ -43,7 +44,7 @@ fun MetroChatInputBar(
     placeholder: String = "",
     sendIcon: ImageVector? = null,
     sendContentDescription: String? = null,
-    sendText: String = "发送",
+    sendText: String = stringResource(R.string.kanesumi_send),
     reservationKey: Any = "kanesumi.chatInputBar",
     measuredHeightDp: Dp = 72.dp,
 ) {
