@@ -23,6 +23,7 @@ import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import io.github.takahashirinta.kanesumi.anim.sokuou.MetroCubic
+import io.github.takahashirinta.kanesumi.anim.sokuou.SokuouTweens
 import io.github.takahashirinta.kanesumi.core.theme.LocalMetroColors
 import io.github.takahashirinta.kanesumi.core.theme.LocalMetroDimens
 
@@ -49,7 +50,7 @@ fun MetroLinearProgress(
     val target = progress.coerceIn(0f, 1f)
     val animated = remember { Animatable(target) }
     LaunchedEffect(target) {
-        animated.animateTo(target, tween(durationMillis = 200, easing = MetroCubic))
+        animated.animateTo(target, SokuouTweens.IndicatorSlide)
     }
     Spacer(
         modifier = modifier

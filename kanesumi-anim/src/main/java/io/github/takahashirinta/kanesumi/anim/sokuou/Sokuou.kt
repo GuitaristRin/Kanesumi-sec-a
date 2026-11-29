@@ -55,56 +55,46 @@ object SokuouPresets {
     // 页面转场。response=0.4s, damping=0.8
     val PageTransition: AnimationSpec<Float> = sokuouSpring(0.4f, 0.8f)
 
-    // ── tween（次要属性：透明度、颜色、非物理位移） ───────────────────
+    // ── tween（次要属性：透明度、颜色、非物理位移）——定义在 SokuouTweens，这里只是同名入口 ──
 
-    // 抽屉 / 弹窗入场：慢起快收。300ms + (0.2, 0, 0, 1) —— Metro 面板出场的典型曲线。
-    val SheetAppear: AnimationSpec<Float> = tween(
-        durationMillis = 300,
-        easing = CubicBezierEasing(0.2f, 0f, 0f, 1f)
-    )
-
-    // 抽屉 / 弹窗收起：FastOutSlowIn 260ms —— 短促收敛，避免拖尾。
-    val SheetDismiss: AnimationSpec<Float> = tween(
-        durationMillis = 260,
-        easing = FastOutSlowInEasing
-    )
-
-    // 快速切换（列表项高亮、播放/暂停 icon）。
-    val QuickSwitch: AnimationSpec<Float> = tween(
-        durationMillis = 180,
-        easing = FastOutSlowInEasing
-    )
-
-    // 封面 / 大图淡入。
-    val CoverFade: AnimationSpec<Float> = tween(
-        durationMillis = 400,
-        easing = CubicBezierEasing(0.2f, 0f, 0f, 1f)
-    )
-
-    // 颜色 / 主题过渡（accent transition）。
-    val ColorTransition: AnimationSpec<Float> = tween(
-        durationMillis = 300,
-        easing = MetroDefault
-    )
-
-    // 开关滑块 / 短反馈（对齐 UWP toggle 的 220ms）。
-    val ToggleFlip: AnimationSpec<Float> = tween(
-        durationMillis = 220,
-        easing = MetroCubic
-    )
-
-    // 线性（缓冲进度条等无限循环）。
-    val Linear: AnimationSpec<Float> = tween(
-        durationMillis = 300,
-        easing = LinearEasing
-    )
+    val SheetAppear: AnimationSpec<Float> = SokuouTweens.SheetAppear
+    val SheetDismiss: AnimationSpec<Float> = SokuouTweens.SheetDismiss
+    val QuickSwitch: AnimationSpec<Float> = SokuouTweens.QuickSwitch
+    val CoverFade: AnimationSpec<Float> = SokuouTweens.CoverFade
+    val ColorTransition: AnimationSpec<Float> = SokuouTweens.ColorTransition
+    val ToggleFlip: AnimationSpec<Float> = SokuouTweens.ToggleFlip
+    val Linear: AnimationSpec<Float> = SokuouTweens.Linear
 }
 
-// tween 专用类型，方便新代码显式表达"这是时长驱动"。
+// 时长驱动的次属性曲线，唯一定义处。参数：真实 Metro / UWP 组件的观测时长与曲线聚类。
 object SokuouTweens {
+    // 抽屉 / 弹窗入场：慢起快收。300ms + (0.2, 0, 0, 1) —— Metro 面板出场的典型曲线。
     val SheetAppear: TweenSpec<Float> = tween(300, easing = CubicBezierEasing(0.2f, 0f, 0f, 1f))
+
+    // 抽屉 / 弹窗收起：FastOutSlowIn 260ms —— 短促收敛，避免拖尾。
     val SheetDismiss: TweenSpec<Float> = tween(260, easing = FastOutSlowInEasing)
+
+    // 快速切换（列表项高亮、播放/暂停 icon、底栏标签显隐）。
     val QuickSwitch: TweenSpec<Float> = tween(180, easing = FastOutSlowInEasing)
+
+    // 封面 / 大图淡入。
     val CoverFade: TweenSpec<Float> = tween(400, easing = CubicBezierEasing(0.2f, 0f, 0f, 1f))
+
+    // 颜色 / 主题过渡（accent transition）。
+    val ColorTransition: TweenSpec<Float> = tween(300, easing = MetroDefault)
+
+    // 开关滑块 / 短反馈（对齐 UWP toggle 的 220ms）。
     val ToggleFlip: TweenSpec<Float> = tween(220, easing = MetroCubic)
+
+    // 选中指示条滑动（TabRow / BottomNav / Sidebar）与进度值推进：UWP Pivot 的 200ms。
+    val IndicatorSlide: TweenSpec<Float> = tween(200, easing = MetroCubic)
+
+    // 选中态叠层 alpha 与弹出菜单淡入：比指示条短一拍，文字先到位。
+    val SelectionFade: TweenSpec<Float> = tween(180, easing = MetroCubic)
+
+    // 页面内容入场（详情页加载完成后的淡入上移）。
+    val ContentEnter: TweenSpec<Float> = tween(220, easing = MetroDefault)
+
+    // 线性（缓冲进度条等无限循环）。
+    val Linear: TweenSpec<Float> = tween(300, easing = LinearEasing)
 }

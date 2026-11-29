@@ -1,7 +1,6 @@
 package io.github.takahashirinta.kanesumi.structure.sidebar
 
 import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -29,7 +28,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import io.github.takahashirinta.kanesumi.anim.sokuou.MetroCubic
+import io.github.takahashirinta.kanesumi.anim.sokuou.SokuouTweens
 import io.github.takahashirinta.kanesumi.core.theme.LocalMetroColors
 import io.github.takahashirinta.kanesumi.core.theme.LocalMetroDimens
 import io.github.takahashirinta.kanesumi.core.theme.LocalMetroTypography
@@ -77,7 +76,7 @@ fun MetroSidebar(
     LaunchedEffect(selectedIndex) {
         indicatorProgress.animateTo(
             targetValue = selectedIndex.toFloat(),
-            animationSpec = tween(200, easing = MetroCubic),
+            animationSpec = SokuouTweens.IndicatorSlide,
         )
     }
 

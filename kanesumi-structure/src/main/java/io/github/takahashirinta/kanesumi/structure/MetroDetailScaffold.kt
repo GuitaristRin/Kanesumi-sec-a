@@ -1,11 +1,7 @@
 package io.github.takahashirinta.kanesumi.structure
 
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.Crossfade
-import androidx.compose.animation.core.MutableTransitionState
-import androidx.compose.animation.core.tween
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.core.Animatable
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -16,13 +12,13 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
-import io.github.takahashirinta.kanesumi.anim.sokuou.MetroDefault
 import io.github.takahashirinta.kanesumi.anim.sokuou.SokuouTweens
 import io.github.takahashirinta.kanesumi.anim.sokuou.rememberMetroFlingBehavior
 import io.github.takahashirinta.kanesumi.controls.MetroButton
@@ -34,7 +30,7 @@ import io.github.takahashirinta.kanesumi.core.theme.MetroText
 
 /**
  * 详情页 3 态骨架:Loading / Error / Content 之间 Crossfade,Content 分支带
- * 短促向上入场(220ms MetroDefault),LazyColumn 承接 header + 内容 item。
+ * 短促向上入场(SokuouTweens.ContentEnter),LazyColumn 承接 header + 内容 item。
  *
  * hasCachedContent = true 时跳过全屏 loader —— 由缓存驱动的即时渲染(见
  * Ncrust ContentCache 模式)不需要占位 spinner,直接进 Content 分支。
@@ -134,27 +130,22 @@ private fun ContentSlot(
     header: @Composable () -> Unit,
     content: LazyListScope.() -> Unit,
 ) {
-    val density = LocalDensity.current
-    val slideOffsetPx = with(density) { 12.dp.roundToPx() }
-    val cascadeState = remember {
-        MutableTransitionState(false).apply { targetState = true }
-    }
-    AnimatedVisibility(
-        visibleState = cascadeState,
-        enter = fadeIn(animationSpec = tween(220, easing = MetroDefault)) +
-            slideInVertically(
-                animationSpec = tween(220, easing = MetroDefault),
-                initialOffsetY = { slideOffsetPx },
-            ),
+    // 单一 progress 驱动淡入 + 12dp 上移，只在 graphicsLayer 读：入场期间不重组、不重测。
+    val progress = remember { Animatable(0f) }
+    LaunchedEffect(Unit) { progress.animateTo(1f, SokuouTweens.ContentEnter) }
+    LazyColumn(
+        modifier = Modifier
+            .fillMaxSize()
+            .graphicsLayer {
+                val t = progress.value
+                alpha = t
+                translationY = (1f - t) * 12.dp.toPx()
+            },
+        contentPadding = bottomOverlayPadding(),
+        flingBehavior = rememberMetroFlingBehavior(),
     ) {
-        LazyColumn(
-            modifier = Modifier.fillMaxSize(),
-            contentPadding = bottomOverlayPadding(),
-            flingBehavior = rememberMetroFlingBehavior(),
-        ) {
-            item { header() }
-            content()
-        }
+        item { header() }
+        content()
     }
 }
 

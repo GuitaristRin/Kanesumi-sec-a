@@ -1,7 +1,6 @@
 package io.github.takahashirinta.kanesumi.controls
 
 import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
@@ -26,11 +25,11 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupProperties
-import io.github.takahashirinta.kanesumi.anim.sokuou.MetroCubic
+import io.github.takahashirinta.kanesumi.anim.sokuou.SokuouTweens
 import io.github.takahashirinta.kanesumi.core.theme.LocalMetroColors
-import io.github.takahashirinta.kanesumi.core.theme.MetroDisabledAlpha
 import io.github.takahashirinta.kanesumi.core.theme.LocalMetroDimens
 import io.github.takahashirinta.kanesumi.core.theme.LocalMetroTypography
+import io.github.takahashirinta.kanesumi.core.theme.MetroDisabledAlpha
 import io.github.takahashirinta.kanesumi.core.theme.MetroText
 
 /**
@@ -72,7 +71,7 @@ fun MetroDropdownMenu(
     val dimens = LocalMetroDimens.current
     val appearProgress = remember { Animatable(0f) }
     LaunchedEffect(Unit) {
-        appearProgress.animateTo(1f, tween(durationMillis = 180, easing = MetroCubic))
+        appearProgress.animateTo(1f, SokuouTweens.SelectionFade)
     }
     // 下开 (BottomStart/BottomEnd):transformOrigin.y = 0,菜单从顶边(挨着锚点)展开。
     // 上开 (TopStart/TopEnd):transformOrigin.y = 1,菜单从底边展开。默认按下开处理。

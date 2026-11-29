@@ -1,7 +1,6 @@
 package io.github.takahashirinta.kanesumi.structure.bottomnav
 
 import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusGroup
@@ -30,9 +29,9 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
-import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -120,7 +119,7 @@ fun MetroBottomNav(
     LaunchedEffect(selectedIndex) {
         indicatorProgress.animateTo(
             targetValue = selectedIndex.toFloat(),
-            animationSpec = tween(200, easing = MetroCubic),
+            animationSpec = SokuouTweens.IndicatorSlide,
         )
     }
 
