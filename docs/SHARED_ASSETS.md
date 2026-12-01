@@ -39,3 +39,9 @@ git add third_party/kanesumi-assets
 ```
 
 然后跑 `./gradlew :kanesumi-core:compileDebugKotlin` 确认生成物可编。
+
+## §Ⅴ 指针
+
+本仓的资产子模块路径固定为 `third_party/kanesumi-assets`，当前钉 `b05370d`。升级时先推
+`Kanesumi-assets/main`，再 `checkout` 新提交并 `git add third_party/kanesumi-assets`。
+**不得新建第二个资产仓或另写一份 token。** 跨仓规矩见 Kanesumi 主仓 `docs/REPO_MAP.md`。
