@@ -25,6 +25,13 @@ android {
     composeOptions {
         kotlinCompilerExtensionVersion = libs.versions.composeCompiler.get()
     }
+    // 设计 token 与控件底纹的真源在 Kanesumi-assets（子模块），这里直接编生成物，零拷贝。
+    sourceSets {
+        getByName("main") {
+            java.srcDir(rootProject.file("third_party/kanesumi-assets/kotlin"))
+            java.srcDir(rootProject.file("third_party/kanesumi-assets/generated/kotlin"))
+        }
+    }
 }
 
 dependencies {
