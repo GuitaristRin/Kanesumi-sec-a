@@ -15,6 +15,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.Share
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.github.takahashirinta.kanesumi.controls.*
@@ -98,6 +104,48 @@ internal fun GalleryLayouts(header: @Composable () -> Unit, onDetail: (Int) -> U
             MetroListRow(stringResource(R.string.open_lyrics), subtitle = stringResource(R.string.lyrics_note),
                 onClick = onLyrics, contentPadding = PaddingValues(horizontal = 16.dp, vertical = 16.dp))
         }
+        item { GallerySection(R.string.section_pivot) }
+        item {
+            Box(Modifier.height(260.dp)) {
+                MetroPivot(listOf(
+                    stringResource(R.string.tab_all),
+                    stringResource(R.string.tab_albums),
+                    stringResource(R.string.tab_songs),
+                )) { index ->
+                    MetroPivotPage {
+                        MetroText(stringResource(R.string.pivot_note),
+                            style = LocalMetroTypography.current.caption,
+                            color = LocalMetroColors.current.onSurfaceVariant,
+                            modifier = Modifier.padding(top = 12.dp))
+                        repeat(3) { row ->
+                            MetroListRow("${index + 1} · 空间习作 ${row + 1}",
+                                subtitle = stringResource(R.string.art_caption), onClick = {})
+                        }
+                    }
+                }
+            }
+        }
+        item { GallerySection(R.string.section_hub) }
+        item {
+            // 分区 DSL 的入参在 LazyListScope（非 @Composable）上下文求值，字符串先取出。
+            val recent = stringResource(R.string.hub_recent)
+            val recentNote = stringResource(R.string.hub_recent_note)
+            val morning = stringResource(R.string.art_morning)
+            val quiet = stringResource(R.string.art_quiet)
+            Box(Modifier.height(300.dp)) {
+                MetroHub {
+                    metroHubSection(recent, count = 4, subtitle = recentNote) { index ->
+                        MetroTile(
+                            label = if (index % 2 == 0) morning else quiet,
+                            onClick = {},
+                            size = MetroTileSize.Medium,
+                            content = { GalleryArtwork(index, Modifier.fillMaxSize()) },
+                            live = true,
+                        )
+                    }
+                }
+            }
+        }
     }
 }
 
@@ -141,6 +189,43 @@ internal fun GalleryControls(header: @Composable () -> Unit, onDialog: () -> Uni
             MetroTabRow(listOf(MetroTabItem(stringResource(R.string.tab_all)),
                 MetroTabItem(stringResource(R.string.tab_albums)), MetroTabItem(stringResource(R.string.tab_songs))),
                 tab, { tab = it }, modifier = Modifier.padding(horizontal = 16.dp))
+        }
+        item { GallerySection(R.string.section_rating) }
+        item {
+            var rating by remember { mutableStateOf(3f) }
+            Column(Modifier.padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                MetroRatingControl(value = rating, onValueChange = { rating = it }, allowHalf = true)
+                MetroText(
+                    stringResource(R.string.rating_note),
+                    style = LocalMetroTypography.current.caption,
+                    color = LocalMetroColors.current.onSurfaceVariant,
+                )
+            }
+        }
+        item {
+            MetroCommandBar(
+                commands = listOf(
+                    MetroCommand(stringResource(R.string.command_share), {}, Icons.Filled.Share),
+                    MetroCommand(stringResource(R.string.command_favorite), {}, Icons.Filled.Favorite),
+                    MetroCommand(stringResource(R.string.command_delete), {}, Icons.Filled.Delete),
+                    MetroCommand(stringResource(R.string.command_rename), {}, Icons.Filled.Edit, primary = false),
+                    MetroCommand(stringResource(R.string.command_properties), {}, Icons.Filled.Info, primary = false),
+                ),
+            )
+        }
+        item {
+            var query by remember { mutableStateOf("") }
+            val library = remember {
+                listOf("空间习作 1", "空间习作 2", "空间习作 3", "晨光", "静室", "光落在城市的边缘")
+            }
+            MetroAutoSuggestBox(
+                value = query,
+                onValueChange = { query = it },
+                suggestions = metroSuggest(query, library),
+                onSuggestionChosen = { query = it },
+                placeholder = stringResource(R.string.suggest_hint),
+                modifier = Modifier.padding(16.dp),
+            )
         }
         item { GallerySection(R.string.section_disclosure) }
         item {

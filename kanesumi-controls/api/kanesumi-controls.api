@@ -1,3 +1,10 @@
+public final class io/github/takahashirinta/kanesumi/controls/ComposableSingletons$MetroHubKt {
+	public static final field INSTANCE Lio/github/takahashirinta/kanesumi/controls/ComposableSingletons$MetroHubKt;
+	public static field lambda-1 Lkotlin/jvm/functions/Function3;
+	public fun <init> ()V
+	public final fun getLambda-1$kanesumi_controls_release ()Lkotlin/jvm/functions/Function3;
+}
+
 public final class io/github/takahashirinta/kanesumi/controls/ComposableSingletons$MetroLyricsPanelKt {
 	public static final field INSTANCE Lio/github/takahashirinta/kanesumi/controls/ComposableSingletons$MetroLyricsPanelKt;
 	public static field lambda-1 Lkotlin/jvm/functions/Function3;
@@ -5,6 +12,12 @@ public final class io/github/takahashirinta/kanesumi/controls/ComposableSingleto
 	public fun <init> ()V
 	public final fun getLambda-1$kanesumi_controls_release ()Lkotlin/jvm/functions/Function3;
 	public final fun getLambda-2$kanesumi_controls_release ()Lkotlin/jvm/functions/Function3;
+}
+
+public final class io/github/takahashirinta/kanesumi/controls/MetroAutoSuggestBoxKt {
+	public static final fun MetroAutoSuggestBox (Ljava/lang/String;Lkotlin/jvm/functions/Function1;Ljava/util/List;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Ljava/lang/String;ZILjava/lang/String;Landroidx/compose/runtime/Composer;II)V
+	public static final fun metroSuggest (Ljava/lang/String;Ljava/util/List;I)Ljava/util/List;
+	public static synthetic fun metroSuggest$default (Ljava/lang/String;Ljava/util/List;IILjava/lang/Object;)Ljava/util/List;
 }
 
 public final class io/github/takahashirinta/kanesumi/controls/MetroBottomSheetKt {
@@ -32,6 +45,31 @@ public final class io/github/takahashirinta/kanesumi/controls/MetroCheckBoxKt {
 	public static final fun MetroCheckBox (ZLkotlin/jvm/functions/Function1;Ljava/lang/String;Landroidx/compose/ui/Modifier;ZLandroidx/compose/runtime/Composer;II)V
 }
 
+public final class io/github/takahashirinta/kanesumi/controls/MetroCommand {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/graphics/vector/ImageVector;ZZ)V
+	public synthetic fun <init> (Ljava/lang/String;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/graphics/vector/ImageVector;ZZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Lkotlin/jvm/functions/Function0;
+	public final fun component3 ()Landroidx/compose/ui/graphics/vector/ImageVector;
+	public final fun component4 ()Z
+	public final fun component5 ()Z
+	public final fun copy (Ljava/lang/String;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/graphics/vector/ImageVector;ZZ)Lio/github/takahashirinta/kanesumi/controls/MetroCommand;
+	public static synthetic fun copy$default (Lio/github/takahashirinta/kanesumi/controls/MetroCommand;Ljava/lang/String;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/graphics/vector/ImageVector;ZZILjava/lang/Object;)Lio/github/takahashirinta/kanesumi/controls/MetroCommand;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEnabled ()Z
+	public final fun getIcon ()Landroidx/compose/ui/graphics/vector/ImageVector;
+	public final fun getLabel ()Ljava/lang/String;
+	public final fun getOnClick ()Lkotlin/jvm/functions/Function0;
+	public final fun getPrimary ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/takahashirinta/kanesumi/controls/MetroCommandBarKt {
+	public static final fun MetroCommandBar-cf5BqRc (Ljava/util/List;Landroidx/compose/ui/Modifier;JZLandroidx/compose/runtime/Composer;II)V
+}
+
 public final class io/github/takahashirinta/kanesumi/controls/MetroDialogKt {
 	public static final fun MetroDialog-_UE9MAk (Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;FJLkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
 }
@@ -51,6 +89,12 @@ public final class io/github/takahashirinta/kanesumi/controls/MetroDropdownMenuK
 
 public final class io/github/takahashirinta/kanesumi/controls/MetroExpanderKt {
 	public static final fun MetroExpander (Ljava/lang/String;Landroidx/compose/ui/Modifier;Ljava/lang/String;ZLkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class io/github/takahashirinta/kanesumi/controls/MetroHubKt {
+	public static final fun MetroHub (Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)V
+	public static final fun metroHubSection (Landroidx/compose/foundation/lazy/LazyListScope;Ljava/lang/String;ILjava/lang/String;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function3;)V
+	public static synthetic fun metroHubSection$default (Landroidx/compose/foundation/lazy/LazyListScope;Ljava/lang/String;ILjava/lang/String;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function3;ILjava/lang/Object;)V
 }
 
 public final class io/github/takahashirinta/kanesumi/controls/MetroIconButtonKt {
@@ -101,12 +145,21 @@ public final class io/github/takahashirinta/kanesumi/controls/MetroLyricsPanelKt
 	public static final fun MetroLyricsPanel-y0cB7x4 (Ljava/util/List;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;ZIJJJJJJJFZLkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;III)V
 }
 
+public final class io/github/takahashirinta/kanesumi/controls/MetroPivotKt {
+	public static final fun MetroPivot-xMtVBPU (Ljava/util/List;Landroidx/compose/ui/Modifier;IFJJJLkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
+	public static final fun MetroPivotPage (Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;I)V
+}
+
 public final class io/github/takahashirinta/kanesumi/controls/MetroProgressIndicatorKt {
 	public static final fun MetroProgressIndicator-oMI9zvI (Landroidx/compose/ui/Modifier;JFFLandroidx/compose/runtime/Composer;II)V
 }
 
 public final class io/github/takahashirinta/kanesumi/controls/MetroRadioButtonKt {
 	public static final fun MetroRadioButton (ZLkotlin/jvm/functions/Function0;Ljava/lang/String;Landroidx/compose/ui/Modifier;ZLandroidx/compose/runtime/Composer;II)V
+}
+
+public final class io/github/takahashirinta/kanesumi/controls/MetroRatingControlKt {
+	public static final fun MetroRatingControl--X121sY (FLkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;IZZFFJJLandroidx/compose/runtime/Composer;II)V
 }
 
 public final class io/github/takahashirinta/kanesumi/controls/MetroResponsiveContentKt {
