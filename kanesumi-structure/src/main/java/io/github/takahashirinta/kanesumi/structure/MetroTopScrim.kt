@@ -54,8 +54,12 @@ fun MetroTopScrim(
                 .fillMaxWidth()
                 .height(scrimHeight)
                 .drawWithCache {
+                    // 三段：前 30% 保持顶部浓度（返程箭头压在这一段，需要底色稳住对比度），
+                    // 之后线性收到全透明。旧的默认 endY=∞ 会让 shader 退化成整块平涂，
+                    // 看着像色带；显式 endY 之后必须给平台期，否则箭头落到 alpha≈0.35 处变虚。
                     val brush = Brush.verticalGradient(
                         0f to Color.Black.copy(alpha = scrimAlphaTop),
+                        0.3f to Color.Black.copy(alpha = scrimAlphaTop * 0.9f),
                         1f to Color.Transparent,
                         startY = 0f,
                         endY = size.height,
