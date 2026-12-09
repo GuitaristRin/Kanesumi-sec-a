@@ -28,6 +28,10 @@ public final class io/github/takahashirinta/kanesumi/controls/MetroChatInputBarK
 	public static final fun MetroChatInputBar (Ljava/lang/String;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;ZLjava/lang/String;Landroidx/compose/ui/graphics/vector/ImageVector;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Object;Landroidx/compose/runtime/Composer;II)V
 }
 
+public final class io/github/takahashirinta/kanesumi/controls/MetroCheckBoxKt {
+	public static final fun MetroCheckBox (ZLkotlin/jvm/functions/Function1;Ljava/lang/String;Landroidx/compose/ui/Modifier;ZLandroidx/compose/runtime/Composer;II)V
+}
+
 public final class io/github/takahashirinta/kanesumi/controls/MetroDialogKt {
 	public static final fun MetroDialog-_UE9MAk (Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;FJLkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
 }
@@ -83,12 +87,20 @@ public final class io/github/takahashirinta/kanesumi/controls/MetroProgressIndic
 	public static final fun MetroProgressIndicator-oMI9zvI (Landroidx/compose/ui/Modifier;JFFLandroidx/compose/runtime/Composer;II)V
 }
 
+public final class io/github/takahashirinta/kanesumi/controls/MetroRadioButtonKt {
+	public static final fun MetroRadioButton (ZLkotlin/jvm/functions/Function0;Ljava/lang/String;Landroidx/compose/ui/Modifier;ZLandroidx/compose/runtime/Composer;II)V
+}
+
 public final class io/github/takahashirinta/kanesumi/controls/MetroResponsiveContentKt {
 	public static final fun MetroResponsiveContent-uFdPcIQ (Landroidx/compose/ui/Modifier;FLkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
 }
 
 public final class io/github/takahashirinta/kanesumi/controls/MetroSelectorFlyoutKt {
 	public static final fun MetroSelectorFlyout-VERLUY4 (ZLkotlin/jvm/functions/Function0;Ljava/util/List;ILkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;FFFJJLandroidx/compose/ui/Alignment$Horizontal;Landroidx/compose/runtime/Composer;III)V
+}
+
+public final class io/github/takahashirinta/kanesumi/controls/MetroSliderKt {
+	public static final fun MetroSlider (FLkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;ZLkotlin/ranges/ClosedFloatingPointRange;ILandroidx/compose/runtime/Composer;II)V
 }
 
 public final class io/github/takahashirinta/kanesumi/controls/MetroSurfaceKt {
@@ -117,5 +129,20 @@ public final class io/github/takahashirinta/kanesumi/controls/MetroTabRowKt {
 
 public final class io/github/takahashirinta/kanesumi/controls/MetroTextFieldKt {
 	public static final fun MetroTextField-f4c_5AI (Ljava/lang/String;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;ZZLjava/lang/String;ZIILandroidx/compose/ui/text/input/VisualTransformation;Landroidx/compose/foundation/text/KeyboardOptions;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/foundation/layout/PaddingValues;JJLandroidx/compose/runtime/Composer;III)V
+}
+
+public final class io/github/takahashirinta/kanesumi/controls/MetroTileKt {
+	public static final fun MetroTile-1ix9Op4 (Ljava/lang/String;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Lio/github/takahashirinta/kanesumi/controls/MetroTileSize;Landroidx/compose/ui/graphics/vector/ImageVector;JJZZLkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class io/github/takahashirinta/kanesumi/controls/MetroTileSize : java/lang/Enum {
+	public static final field Medium Lio/github/takahashirinta/kanesumi/controls/MetroTileSize;
+	public static final field Small Lio/github/takahashirinta/kanesumi/controls/MetroTileSize;
+	public static final field Wide Lio/github/takahashirinta/kanesumi/controls/MetroTileSize;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun getHeight-D9Ej5fM ()F
+	public final fun getWidth-D9Ej5fM ()F
+	public static fun valueOf (Ljava/lang/String;)Lio/github/takahashirinta/kanesumi/controls/MetroTileSize;
+	public static fun values ()[Lio/github/takahashirinta/kanesumi/controls/MetroTileSize;
 }
 
