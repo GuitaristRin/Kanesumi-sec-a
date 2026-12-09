@@ -34,7 +34,6 @@ import androidx.compose.ui.input.pointer.positionChange
 import androidx.compose.ui.unit.dp
 import io.github.takahashirinta.kanesumi.anim.sokuou.SokuouPresets
 import io.github.takahashirinta.kanesumi.core.theme.LocalMetroColors
-import io.github.takahashirinta.kanesumi.core.theme.metroContentColorFor
 import kotlinx.coroutines.launch
 
 /**
@@ -71,9 +70,12 @@ fun MetroSwitch(
     uncheckedTrackColor: Color = Color.Transparent,
     uncheckedBorderColor: Color = LocalMetroColors.current.onSurfaceVariant,
 ) {
-    // 空轨道使用正文前景，强调轨道独立取可读前景，避免主题改档后 Off thumb 消失。
+    // 空轨道使用正文前景；强调轨道上的 thumb 按 UWP `ToggleSwitchKnobFillOn` 恒为白
+    // （WinUI 2 主题字典：On 档白、Off 档浅色主题近黑 / 暗色主题白）。此处此前用
+    // `metroContentColorFor` 取反色，暗色主题下蓝轨道上会得到一个**黑**thumb，与真机
+    // 观感相反（2026-12-09 模拟器截图对比发现）。
     val offThumbColor = LocalMetroColors.current.onSurface
-    val onThumbColor = metroContentColorFor(checkedColor)
+    val onThumbColor = Color.White
     val progress = remember { Animatable(if (checked) 1f else 0f) }
     var isDragging by remember { mutableStateOf(false) }
     val animScope = rememberCoroutineScope()
