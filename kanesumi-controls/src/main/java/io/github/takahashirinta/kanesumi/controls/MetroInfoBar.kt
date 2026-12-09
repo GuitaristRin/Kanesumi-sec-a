@@ -105,9 +105,13 @@ fun MetroInfoBar(
             }
             if (actionLabel != null && onAction != null) {
                 MetroText(
+                    // v1 把动作写成 HyperlinkButton，但 `InfoBarHyperlinkButtonForeground`
+                    // 指向 BaseHigh —— 也就是说**动作链接与正文同色**，不是强调色。
+                    // 这条不是口味：实测强调色压在四档淡底上只有 3.1–4.3:1（浅色警告
+                    // #FFF4CE 4.28、暗色成功 #393D1B 3.13），低于正文 4.5:1 的门槛。
                     text = actionLabel,
                     style = bodyStyle.copy(fontWeight = FontWeight.SemiBold),
-                    color = colors.primary,
+                    color = content,
                     maxLines = 1,
                     modifier = Modifier
                         .clickable(role = Role.Button, onClick = onAction)
