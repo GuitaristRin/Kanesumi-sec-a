@@ -49,8 +49,26 @@ public final class io/github/takahashirinta/kanesumi/controls/MetroDropdownMenuK
 	public static final fun MetroDropdownMenuItem-NpZTi58 (Ljava/lang/String;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;ZJLkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Landroidx/compose/foundation/layout/PaddingValues;Landroidx/compose/runtime/Composer;II)V
 }
 
+public final class io/github/takahashirinta/kanesumi/controls/MetroExpanderKt {
+	public static final fun MetroExpander (Ljava/lang/String;Landroidx/compose/ui/Modifier;Ljava/lang/String;ZLkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
+}
+
 public final class io/github/takahashirinta/kanesumi/controls/MetroIconButtonKt {
 	public static final fun MetroIconButton-hGBTI10 (Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;ZFLkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class io/github/takahashirinta/kanesumi/controls/MetroInfoBarKt {
+	public static final fun MetroInfoBar (Ljava/lang/String;Landroidx/compose/ui/Modifier;Ljava/lang/String;Lio/github/takahashirinta/kanesumi/controls/MetroInfoBarSeverity;Ljava/lang/String;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class io/github/takahashirinta/kanesumi/controls/MetroInfoBarSeverity : java/lang/Enum {
+	public static final field Error Lio/github/takahashirinta/kanesumi/controls/MetroInfoBarSeverity;
+	public static final field Informational Lio/github/takahashirinta/kanesumi/controls/MetroInfoBarSeverity;
+	public static final field Success Lio/github/takahashirinta/kanesumi/controls/MetroInfoBarSeverity;
+	public static final field Warning Lio/github/takahashirinta/kanesumi/controls/MetroInfoBarSeverity;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/takahashirinta/kanesumi/controls/MetroInfoBarSeverity;
+	public static fun values ()[Lio/github/takahashirinta/kanesumi/controls/MetroInfoBarSeverity;
 }
 
 public final class io/github/takahashirinta/kanesumi/controls/MetroLinearProgressKt {

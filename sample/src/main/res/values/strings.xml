@@ -39,6 +39,16 @@
     <string name="field_name">名称</string>
     <string name="field_hint">为这段光影命名</string>
     <string name="section_browse">浏览</string>
+    <string name="section_disclosure">展开与提示</string>
+    <string name="expander_title">播放列表</string>
+    <string name="expander_note">12 项 · 共 41 分钟</string>
+    <string name="expander_body">直角表头，右侧雪佛龙翻半圈；内容按进度裁高度，展开过程不重组子项。</string>
+    <string name="infobar_info">已切换到浅色主题。</string>
+    <string name="infobar_success">备份完成，共 12 项。</string>
+    <string name="infobar_warning">离线状态下播放会使用本地缓存。</string>
+    <string name="infobar_error">无法连接媒体库，请检查网络。</string>
+    <string name="infobar_title">无法连接媒体库</string>
+    <string name="infobar_action">重试</string>
     <string name="tab_all">全部</string>
     <string name="tab_albums">专辑</string>
     <string name="tab_songs">单曲</string>

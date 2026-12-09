@@ -107,6 +107,7 @@ internal fun GalleryControls(header: @Composable () -> Unit, onDialog: () -> Uni
     var translation by remember { mutableStateOf(true) }
     var name by remember { mutableStateOf("") }
     var tab by remember { mutableIntStateOf(0) }
+    var errorVisible by remember { mutableStateOf(true) }
     LazyColumn(Modifier.fillMaxSize(), contentPadding = bottomOverlayPadding()) {
         item { header() }
         item { GalleryIntro(R.string.controls_intro) }
@@ -140,6 +141,41 @@ internal fun GalleryControls(header: @Composable () -> Unit, onDialog: () -> Uni
             MetroTabRow(listOf(MetroTabItem(stringResource(R.string.tab_all)),
                 MetroTabItem(stringResource(R.string.tab_albums)), MetroTabItem(stringResource(R.string.tab_songs))),
                 tab, { tab = it }, modifier = Modifier.padding(horizontal = 16.dp))
+        }
+        item { GallerySection(R.string.section_disclosure) }
+        item {
+            MetroExpander(
+                header = stringResource(R.string.expander_title),
+                subtitle = stringResource(R.string.expander_note),
+                initiallyExpanded = true,
+                modifier = Modifier.padding(horizontal = 16.dp),
+            ) {
+                MetroText(
+                    stringResource(R.string.expander_body),
+                    style = LocalMetroTypography.current.caption,
+                    color = LocalMetroColors.current.onSurfaceVariant,
+                )
+            }
+        }
+        item {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                MetroInfoBar(stringResource(R.string.infobar_info), severity = MetroInfoBarSeverity.Informational)
+                MetroInfoBar(stringResource(R.string.infobar_success), severity = MetroInfoBarSeverity.Success)
+                MetroInfoBar(
+                    stringResource(R.string.infobar_warning),
+                    severity = MetroInfoBarSeverity.Warning,
+                    actionLabel = stringResource(R.string.infobar_action),
+                    onAction = {},
+                )
+                if (errorVisible) {
+                    MetroInfoBar(
+                        stringResource(R.string.infobar_error),
+                        title = stringResource(R.string.infobar_title),
+                        severity = MetroInfoBarSeverity.Error,
+                        onClose = { errorVisible = false },
+                    )
+                }
+            }
         }
         item {
             Row(Modifier.fillMaxWidth().padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
