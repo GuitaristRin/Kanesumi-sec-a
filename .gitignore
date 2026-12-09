@@ -18,3 +18,6 @@ keystore.properties
 # Publish credentials
 sonatype.properties
 gradle.properties.local
+
+# 本地打包产物（签名 APK 不入库）
+/dist/
