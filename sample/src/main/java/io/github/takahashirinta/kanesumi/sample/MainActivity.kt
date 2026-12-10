@@ -29,6 +29,7 @@ import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.List
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Settings
@@ -112,6 +113,7 @@ private fun galleryNavigation() = listOf(
     MetroBottomNavItem(Icons.Filled.Settings, stringResource(R.string.nav_controls)),
     MetroBottomNavItem(Icons.Filled.Star, stringResource(R.string.nav_layout)),
     MetroBottomNavItem(Icons.Filled.Search, stringResource(R.string.nav_tools)),
+    MetroBottomNavItem(Icons.Filled.List, stringResource(R.string.nav_spec)),
 )
 
 private data class DemoDetail(val title: String, val subtitle: String, val artwork: Int)
@@ -199,8 +201,9 @@ private fun SampleRoot(dark: Boolean, onToggleTheme: () -> Unit) {
                             0 -> GalleryOverview(header) { openedDetail = details[it] }
                             1 -> GalleryControls(header, { dialogOpen = true }, { sheetOpen = true })
                             2 -> GalleryLayouts(header, { openedDetail = details[it] }, { lyricsOpen = true })
-                            else -> GalleryTools(header, miniBarVisible, { miniBarVisible = !miniBarVisible },
+                            3 -> GalleryTools(header, miniBarVisible, { miniBarVisible = !miniBarVisible },
                                 { focusDemoOpen = true }, { DebugPanel(insets) })
+                            else -> SpecSheet(header)
                         }
                     }
                 }

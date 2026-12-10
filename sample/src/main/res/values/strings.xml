@@ -93,4 +93,41 @@
     <string name="track_title">空间习作 %1$d</string>
     <string name="more_actions">更多操作</string>
     <string name="unavailable">不可用</string>
+
+    <!-- 组件规格表（Spec）：逐件陈列控件与令牌，浅色 / 深色并排对照。 -->
+    <string name="nav_spec">组件</string>
+    <string name="spec_intro">逐件对照：同一份布局在浅色与深色下各渲染一遍，检查边界、层次、禁用态与强调色可读性。</string>
+    <string name="spec_compare">双主题对照</string>
+    <string name="spec_light">浅色</string>
+    <string name="spec_dark">深色</string>
+    <string name="spec_typography">字体</string>
+    <string name="spec_colors">颜色令牌</string>
+    <string name="spec_icons">图标</string>
+    <string name="spec_buttons">按钮</string>
+    <string name="spec_inputs">输入</string>
+    <string name="spec_feedback">反馈</string>
+    <string name="spec_structure">结构</string>
+    <string name="spec_navigation">导航</string>
+    <string name="spec_actions">选择与命令</string>
+    <string name="spec_btn_standard">标准</string>
+    <string name="spec_btn_accent">强调</string>
+    <string name="spec_btn_text">文字</string>
+    <string name="spec_btn_disabled">禁用</string>
+    <string name="spec_input_placeholder">输入内容</string>
+    <string name="spec_checked">选中</string>
+    <string name="spec_selected">已选</string>
+    <string name="spec_unselected">未选</string>
+    <string name="spec_info_info">信息条：一般说明。</string>
+    <string name="spec_info_success">信息条：操作已完成。</string>
+    <string name="spec_info_warning">信息条：需要注意。</string>
+    <string name="spec_info_error">信息条：操作失败。</string>
+    <string name="spec_progress">进行中</string>
+    <string name="spec_row_title">行标题</string>
+    <string name="spec_row_subtitle">副标题 · 72dp 封面贴左</string>
+    <string name="spec_surface">容器表面：用于分区底色。</string>
+    <string name="spec_expander">可展开分组</string>
+    <string name="spec_expander_sub">副标题</string>
+    <string name="spec_expander_body">展开区正文；高度按进度裁切，展开过程不重组子项。</string>
+    <string name="spec_app_bar">页面标题</string>
+    <string name="spec_menu">打开菜单</string>
 </resources>
