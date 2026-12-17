@@ -1,10 +1,13 @@
 package io.github.takahashirinta.kanesumi.controls
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.Animatable
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -19,10 +22,12 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.testTag
 import io.github.takahashirinta.kanesumi.anim.sokuou.SokuouTweens
 import io.github.takahashirinta.kanesumi.core.insets.metroNavigationBarsPadding
 import io.github.takahashirinta.kanesumi.core.theme.LocalMetroColors
@@ -74,6 +79,9 @@ fun MetroBottomSheet(
             onDismiss()
         }
     }
+
+    // 返回手势必须先收掉最上层弹层，不能穿透到播放器/底层页面。
+    BackHandler(onBack = ::animateDismiss)
 
     val baseSheetModifier = Modifier
         .fillMaxWidth()
@@ -127,7 +135,17 @@ fun MetroBottomSheet(
             ) {
                 dragHandle()
             }
-            content()
+            // 剩余高度由动作区消费，但超出时自己滚动；短内容仍保持原有贴底尺寸。
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .weight(1f, fill = false)
+                    .clipToBounds()
+                    .testTag("action_menu_scroll")
+                    .verticalScroll(rememberScrollState()),
+            ) {
+                Column(modifier = Modifier.fillMaxWidth()) { content() }
+            }
         }
     }
 }

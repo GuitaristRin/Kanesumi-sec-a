@@ -34,4 +34,5 @@ dependencies {
     implementation(libs.compose.foundation)
     implementation(libs.compose.ui)
     implementation(libs.compose.runtime)
+    implementation(libs.androidx.activity.compose)
 }
