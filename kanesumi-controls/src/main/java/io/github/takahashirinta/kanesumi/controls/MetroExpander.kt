@@ -18,7 +18,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
@@ -28,7 +28,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
-import io.github.takahashirinta.kanesumi.anim.sokuou.SokuouPresets
+import io.github.takahashirinta.kanesumi.anim.sokuou.SokuouTweens
 import io.github.takahashirinta.kanesumi.core.theme.LocalMetroColors
 import io.github.takahashirinta.kanesumi.core.theme.LocalMetroTypography
 import io.github.takahashirinta.kanesumi.core.theme.MetroText
@@ -64,7 +64,12 @@ fun MetroExpander(
     val typography = LocalMetroTypography.current
 
     LaunchedEffect(expanded) {
-        progress.animateTo(if (expanded) 1f else 0f, SokuouPresets.QuickInteraction)
+        // 展开/收起对齐 MetroBottomSheet / MetroDrawer 的无过冲 tween：避免欠阻尼弹簧造成
+        // 高度负值截断或展开超调，也符合 Kanesumi Design「受控减速、无回弹」铁律。
+        progress.animateTo(
+            targetValue = if (expanded) 1f else 0f,
+            animationSpec = if (expanded) SokuouTweens.SheetAppear else SokuouTweens.SheetDismiss,
+        )
     }
 
     Column(modifier.fillMaxWidth()) {
@@ -99,11 +104,13 @@ fun MetroExpander(
                 tint = colors.onSurface,
                 modifier = Modifier
                     .size(12.dp)
-                    .graphicsLayer { rotationZ = 180f * progress.value },
+                    .graphicsLayer { rotationZ = 180f * progress.value.coerceIn(0f, 1f) },
             )
         }
-        SubcomposeLayout(Modifier.fillMaxWidth()) { constraints ->
-            val p = progress.value
+        // 裁切至当前动画高度：Compose 缩小布局高度不会自动裁切子节点绘制，否则展开/收起
+        // 期间内容会溢出并叠绘到下方兄弟项上（Ncrust #48）。
+        SubcomposeLayout(Modifier.fillMaxWidth().clipToBounds()) { constraints ->
+            val p = progress.value.coerceIn(0f, 1f)
             if (p <= 0.001f) {
                 layout(constraints.maxWidth, 0) {}
             } else {
